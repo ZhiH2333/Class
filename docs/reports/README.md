@@ -20,5 +20,6 @@
 | [P0-04-R1-Self-Test-and-Worker-Lifecycle.md](P0-04-R1-Self-Test-and-Worker-Lifecycle.md) | P0-04-R1 定向修正报告 |
 | [P0-04-R2-VALIDATION.md](P0-04-R2-VALIDATION.md) | P0-04-R2 取消与完成消息竞态验证记录 |
 | [P0-04-R2-Cancel-Done-Race.md](P0-04-R2-Cancel-Done-Race.md) | P0-04-R2 定向修正报告 |
+| [P0-04-ACCEPTANCE.md](P0-04-ACCEPTANCE.md) | P0-04 人工批准、审查结论接受及合并授权记录 |
 
 截图、日志、测试产物如确需保存，明确是否可提交、是否已脱敏、对应 commit/环境及来源。大体积 CI 产物可以使用可靠链接与标识，不应猜测路径。状态值遵守 DEFINITION_OF_DONE；报告完成不能代替人工验收。
