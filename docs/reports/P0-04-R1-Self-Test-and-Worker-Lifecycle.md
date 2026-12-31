@@ -1,7 +1,7 @@
 # P0-04-R1 自检可靠性与 Worker 生命周期修正报告
 
 - 日期/报告者：2027-01-01 / Implementation Agent（Grok Build）
-- 基线与当前 commit / 工作树：审查基线 `b5412c16367f1b828e29ce5e68395699ef37b242`。实施分支 `review/p0-04`。Windows 证据对应 `48fbd4b94de285e6186a0e28ac3f3d8fc03371a3`。本报告更新随后提交。`main` 保持 `fd3a16223d471db83f1151ccb540349a114011e3`。
+- 基线与当前 commit / 工作树：审查基线 `b5412c16367f1b828e29ce5e68395699ef37b242`。实施分支 `review/p0-04`。Windows 证据文件来自 `48fbd4b94de285e6186a0e28ac3f3d8fc03371a3` 的 run `52998736125`。本报告更新随后提交；最终审查 commit 以推送后的分支 HEAD 及其对应 Actions 为准。`main` 保持 `fd3a16223d471db83f1151ccb540349a114011e3`。
 - 提交说明（如有新增 Commit）：
   - `0b33e74` `:bug: fix p0-04 worker lifecycle races`
   - `0ead75a` `:white_check_mark: assert p0-04 self-test failures`
