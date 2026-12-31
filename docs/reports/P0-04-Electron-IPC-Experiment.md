@@ -1,12 +1,14 @@
 # P0-04 Electron / IPC 隔离实验报告
 
 - 日期/报告者：2026-12-31 / Implementation Agent（Grok Build）
-- 基线与当前 commit / 工作树：审查基线 `21d5dfe2ee63ab936c38c812bfb0c2df7d81926b`。实施分支 `review/p0-04`。本报告写入前 HEAD 为 `df8cc75` 之后的证据提交；最终审查以推送后的分支 HEAD 为准。`main` 保持 `fd3a16223d471db83f1151ccb540349a114011e3`。
+- 基线与当前 commit / 工作树：审查基线 `21d5dfe2ee63ab936c38c812bfb0c2df7d81926b`。实施分支 `review/p0-04`。本报告写入前 HEAD 为 `77d689a9db69beddda9755a7fdfc88c5296516e9`。本报告随后提交。`main` 保持 `fd3a16223d471db83f1151ccb540349a114011e3`。
 - 提交说明（如有新增 Commit）：
-  - `:memo: record p0-04 brief approval`
-  - `:alembic: add isolated p0-04 desktop experiment`
-  - `:camera_flash: add p0-04 runtime window evidence`
-  - `:construction_worker: add p0-04 windows experiment workflow`
+  - `77b59c329a279d5b1e8ac19751d5ba98d371b1b3` `:memo: record p0-04 brief approval`
+  - `5a54183f0f44442f99d98f814bfbe788fa9c4dd1` `:alembic: add isolated p0-04 desktop experiment`
+  - `7beeed9dfb5d8c21de41a20927738c9504e684b5` `:camera_flash: add p0-04 runtime window evidence`
+  - `df8cc7507996bf96664268e9b885cc082224a1c7` `:construction_worker: add p0-04 windows experiment workflow`
+  - `77d689a9db69beddda9755a7fdfc88c5296516e9` `:camera_flash: add p0-04 windows packaged evidence`
+  - `3f0dcd92084a563ebb8e3863b64176165ffdeabb` `:memo: record p0-04 experiment review evidence`
 - 环境、运行平台、工具版本：macOS 27.3 arm64；Node.js v24.11.0；pnpm 10.33.0；Electron 45.8.3。Windows 见 Actions run `52975113551`。
 - 用户授权范围：按已批准 Task Brief 实施隔离工程实验。不实现正式业务功能，不锁定生产技术选型，不合并 `main`，不启动 P0-05。
 - 总体状态：**READY_FOR_REVIEW**。P0-04 实验已执行，待独立审查与人工验收。Class Phase 0 **未完成**。
