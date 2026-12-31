@@ -84,6 +84,21 @@ describe('self-test assertions', () => {
     expect(report.passed).toBe(false)
   })
 
+  it('fails when a cancelled job result was accepted', () => {
+    const report = assertSelfTestResult(
+      {
+        ...passing,
+        cancelled: {
+          ...passing.cancelled,
+          data: { ...passing.cancelled.data, lastAcceptedJobId: 'job-slow' }
+        }
+      },
+      'development'
+    )
+    expect(report.passed).toBe(false)
+    expect(report.failures).toContain('cancelled job result was accepted')
+  })
+
   it('fails when HMR did not change the title', () => {
     const report = assertHmrResult({
       before: 'P0-04 隔离实验窗口',

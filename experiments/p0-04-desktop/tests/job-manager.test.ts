@@ -57,6 +57,25 @@ parentPort.on('message', () => {
 })
 `
 
+const cancelThenDoneWorker = `
+const { parentPort } = require('node:worker_threads')
+let current = null
+parentPort.on('message', (message) => {
+  if (message.type === 'start') {
+    current = message
+    return
+  }
+  if (message.type === 'cancel' && current) {
+    parentPort.postMessage({
+      type: 'done',
+      jobId: current.jobId,
+      generation: current.generation,
+      primes: 99
+    })
+  }
+})
+`
+
 const lateMessageWorker = `
 const { parentPort } = require('node:worker_threads')
 parentPort.on('message', (message) => {
@@ -100,6 +119,19 @@ describe('JobManager worker lifecycle', () => {
     expect(cancelled.cancelled).toBe(true)
     expect(cancelled.snapshot.lastStatus).toBe('cancelled')
     expect(cancelled.snapshot.liveWorkerCount).toBe(0)
+    expect(cancelled.snapshot.lastAcceptedJobId).not.toBe('job-cancel')
+    await manager.dispose()
+  })
+
+  it('does not accept a late done message after cancel takes effect', async () => {
+    const manager = new JobManager(writeWorker(cancelThenDoneWorker))
+    await manager.start('job-cancel-done', 1000)
+    const cancelled = await manager.cancel('job-cancel-done')
+    expect(cancelled.cancelled).toBe(true)
+    expect(cancelled.snapshot.lastStatus).toBe('cancelled')
+    expect(cancelled.snapshot.liveWorkerCount).toBe(0)
+    expect(cancelled.snapshot.lastAcceptedJobId).toBeNull()
+    expect(cancelled.snapshot.lastAcceptedJobId).not.toBe('job-cancel-done')
     await manager.dispose()
   })
 

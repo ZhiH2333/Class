@@ -87,6 +87,9 @@ export function assertSelfTestResult(
   ) {
     failures.push('worker cancel/release assertion failed')
   }
+  if (cancelled?.ok && cancelled.data?.lastAcceptedJobId === 'job-slow') {
+    failures.push('cancelled job result was accepted')
+  }
 
   const snapshot = result.snapshot as ProbeResult<JobSnapshot> | undefined
   if (
