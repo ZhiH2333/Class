@@ -19,6 +19,6 @@
 - [P0-03-SEMANTIC-PROPOSALS.md](P0-03-SEMANTIC-PROPOSALS.md)：已批准业务语义及原选项追溯
 - [P0-03-INTERACTION-JOURNEYS.md](P0-03-INTERACTION-JOURNEYS.md)：最小交互旅程与低保真线框
 
-## P0-04 待审任务说明
+## P0-04 任务说明
 
-- [P0-04-TASK-BRIEF.md](P0-04-TASK-BRIEF.md)：Electron / React / TypeScript / IPC 隔离实验 Task Brief。状态为待审阅，未批准前不得实施。
+- [P0-04-TASK-BRIEF.md](P0-04-TASK-BRIEF.md)：Electron / React / TypeScript / IPC 隔离实验 Task Brief。Product Owner 已于 2026-12-31 批准按该 Brief 实施；批准记录见 [P0-04-BRIEF-APPROVAL.md](../reports/P0-04-BRIEF-APPROVAL.md)。Brief 本身仍不是实施证据，也不是正式架构决策。

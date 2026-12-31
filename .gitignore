@@ -1,0 +1,18 @@
+# Dependencies and build outputs
+node_modules/
+experiments/**/node_modules/
+experiments/**/out/
+experiments/**/dist/
+experiments/**/release/
+experiments/**/.vite/
+
+# Local caches and logs
+*.log
+.DS_Store
+experiments/**/.DS_Store
+
+# Packaged artifacts stay local; evidence screenshots may be committed
+experiments/**/*.app/
+experiments/**/*.exe
+experiments/**/*.dmg
+experiments/**/*.blockmap
