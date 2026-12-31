@@ -1,0 +1,41 @@
+{
+  "name": "class-p0-04-desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "P0-04 isolated Electron/React/TypeScript/IPC experiment. Not a product skeleton.",
+  "main": "./out/main/index.js",
+  "author": "Class P0-04 experiment",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "pack": "electron-vite build && electron-builder --dir --mac",
+    "self-test": "electron-vite build && electron ./out/main/index.js --p0-04-self-test",
+    "self-test:preview": "pnpm build && electron-vite preview -- --p0-04-self-test",
+    "self-test:pack": "pnpm run pack && node scripts/run-packaged-self-test.mjs",
+    "hmr-check": "node scripts/run-dev-hmr-check.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["electron"]
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "typescript": "5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

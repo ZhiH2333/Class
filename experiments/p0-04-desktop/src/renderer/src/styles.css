@@ -1,0 +1,42 @@
+:root {
+  font-family: "SF Pro Text", "PingFang SC", sans-serif;
+  color: #1b2430;
+  background: #f4f1ea;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.banner {
+  background: #8a3b12;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+section {
+  background: white;
+  border: 1px solid #ddd4c5;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+button {
+  margin: 4px 8px 4px 0;
+  padding: 6px 10px;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #f7f4ee;
+  padding: 10px;
+  border-radius: 8px;
+}

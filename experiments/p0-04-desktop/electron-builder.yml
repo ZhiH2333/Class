@@ -1,0 +1,19 @@
+appId: org.class.p0-04.experiment
+productName: ClassP04Experiment
+directories:
+  output: release
+files:
+  - out/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - out/main/cpuWorker.js
+mac:
+  identity: null
+  hardenedRuntime: false
+  target:
+    - dir
+  category: public.app-category.developer-tools
+win:
+  target:
+    - dir
