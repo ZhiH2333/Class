@@ -8,7 +8,7 @@
 | [PRD](PRD.md) | 产品定位、功能范围、目标与非目标 | 用户批准 |
 | [ARCHITECTURE](ARCHITECTURE.md) | 进程/模块/依赖边界、状态与通信 | 架构变更批准 |
 | [TECH_STACK](TECH_STACK.md) | 技术选型、候选依赖、验证状态 | 证据驱动 |
-| [DOMAIN_MODEL](DOMAIN_MODEL.md) | 核心实体、关系、业务不变量 | 随领域验证更新 |
+| [DOMAIN_MODEL](DOMAIN_MODEL.md) | 核心实体、关系、业务不变量；当前领域语义权威 | 随领域验证更新；PRD / DESIGN_SYSTEM 暂时滞后时以本文为准 |
 | [RULE_ENGINE](RULE_ENGINE.md) | 约束、求解、重规划、报告 | 随算法验证更新 |
 | [DESIGN_SYSTEM](DESIGN_SYSTEM.md) | 交互与视觉规范、组件边界 | 随设计验收更新 |
 | [DATA_SECURITY](DATA_SECURITY.md) | 本地数据、权限、迁移、备份、隐私、日志 | 安全/数据变更需批准 |
