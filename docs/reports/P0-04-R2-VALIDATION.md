@@ -7,7 +7,7 @@
 - 合成输入、实验文件/commit、执行命令：审查基线 `a746bbb1d626f30d31f641d56aa8da325dbc51d6`。模拟 Worker 在收到 cancel 后返回原任务 `done`。
 - 预置验收标准：取消生效后不得接受该任务完成结果；保持实际退出验证；增加确定性回归与自检断言。
 - 实际输出/退出码：修正前回归测试失败，`lastAcceptedJobId='job-cancel-done'`。修正后 21 测试通过。macOS 打包自检 `assertion.passed=true`，取消后 `lastAcceptedJobId=null`。
-- 结果：macOS PASS。Windows 待最终 commit 对应 Actions。
+- 结果：macOS PASS。Windows 打包自检 PASS，对应 commit `47c9b2a55f38592bf2e2e2fb914ba040c34d4b14`，Actions run `53000660586`。
 - 局限、未验证平台、失败分析：未扩大实验范围。
 - 复现步骤及证据位置：`pnpm test`；`experiments/p0-04-desktop/evidence/`。
 - 推荐/替代方案（不等于批准）：无。
@@ -21,4 +21,4 @@
 | 类型检查与测试 | `pnpm typecheck`；`pnpm test` 连续 2 次 | macOS | 21 测试通过 | PASS |
 | 生产构建自检 | packaged/preview self-test | macOS | 退出码 0；取消后 `lastAcceptedJobId=null`，`liveWorkerCount=0` | PASS |
 | macOS 打包自检 | `pnpm run pack`；`node scripts/run-packaged-self-test.mjs` | macOS | 实际启动 `.app`，断言通过 | PASS |
-| Windows 打包自检 | 待最终 commit Actions | windows-latest | 尚未回填 | NOT_RUN |
+| Windows 打包自检 | Actions 启动打包 exe | windows-latest | run `53000660586`；`assertion.passed=true`；取消后 `lastAcceptedJobId=null`，`liveWorkerCount=0` | PASS |

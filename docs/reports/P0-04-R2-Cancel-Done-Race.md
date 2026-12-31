@@ -2,7 +2,11 @@
 
 - 日期/报告者：2027-01-01 / Implementation Agent（Grok Build）
 - 基线与当前 commit / 工作树：审查基线 `a746bbb1d626f30d31f641d56aa8da325dbc51d6`。分支 `review/p0-04`。`main` 保持 `fd3a16223d471db83f1151ccb540349a114011e3`。
-- 提交说明（如有新增 Commit）：随后按 Gitmoji 提交。
+- 提交说明（如有新增 Commit）：
+  - `df42fe7` `:bug: ignore late done after p0-04 cancel`
+  - `ea454c3` `:white_check_mark: cover p0-04 cancel done race`
+  - `4747902` `:camera_flash: refresh p0-04 r2 packaged screenshot`
+  - `47c9b2a` `:memo: record p0-04 r2 review evidence`
 - 环境、运行平台、工具版本：macOS 27.3 arm64；Node.js v24.11.0；pnpm 10.33.0。
 - 用户授权范围：P0-04-R2 最小定向修正。R-01 已通过，不重做自检框架。不扩大实验范围，不合并 `main`，不启动 P0-05。
 - 总体状态：**READY_FOR_REVIEW**。Class Phase 0 **未完成**。
@@ -29,7 +33,7 @@
 | R2-AC02 | Worker 实际退出 | macOS | 取消后 `liveWorkerCount=0` | PASS | 同上；打包自检 JSON |
 | R2-AC03 | 自检断言 | macOS | 取消后不得接受 `job-slow` | PASS | `self-test-assert.ts` |
 | R2-AC04 | macOS `.app` 自检 | macOS | `assertion.passed=true`；取消后未接受被取消任务 | PASS | `evidence/self-test-packaged.json` |
-| R2-AC05 | Windows 打包自检 | Actions | 待最终 commit | NOT_RUN | 推送后补记 |
+| R2-AC05 | Windows 打包自检 | Actions run `53000660586` | 对应 `47c9b2a`；断言通过；取消后未接受被取消任务 | PASS | `evidence/windows/`；[run 53000660586](https://github.com/ZhiH2333/Class/actions/runs/53000660586) |
 | 治理 | REQ / Q-05 / Q-06 / ADR | 仓库 | 不扩大范围，不改 ADR | PASS | 文档核对 |
 
 ## 自审与修复
@@ -44,10 +48,10 @@
 
 ## 阻塞、未验证项、限制及风险
 
-Windows 最终证据待本轮 Actions。签名公证 N/A。
+签名公证 N/A。最终审查 commit 以推送后的分支 HEAD 及其对应 Actions 为准。
 
 ## 是否达到阶段门禁
 
-macOS 最小修正与回归已完成。最终状态只能为 **READY_FOR_REVIEW**。不合并 `main`，不启动 P0-05。
+macOS 最小修正与回归已完成，Windows 打包自检已按 `47c9b2a` 通过。最终状态只能为 **READY_FOR_REVIEW**。不合并 `main`，不启动 P0-05。
 
 人工批准：待确认。
