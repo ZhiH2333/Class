@@ -1,0 +1,52 @@
+name: p0-04-windows-experiment
+
+on:
+  push:
+    branches:
+      - review/p0-04
+  workflow_dispatch:
+
+jobs:
+  windows-build-and-run:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: experiments/p0-04-desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: experiments/p0-04-desktop/pnpm-lock.yaml
+      - name: Install candidate dependencies
+        run: pnpm install
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit and contract tests
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
+      - name: Package Windows dir target
+        run: pnpm exec electron-builder --dir --win
+      - name: Run packaged Windows self-test
+        shell: pwsh
+        run: |
+          $exe = "release/win-unpacked/ClassP04Experiment.exe"
+          if (-not (Test-Path $exe)) { throw "Packaged exe not found: $exe" }
+          $evidence = Join-Path (Get-Location) "evidence-ci"
+          New-Item -ItemType Directory -Force -Path $evidence | Out-Null
+          $p = Start-Process -FilePath $exe -ArgumentList @("--p0-04-self-test", "--p0-04-evidence-dir=$evidence") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Packaged self-test exited $($p.ExitCode)" }
+          if (-not (Test-Path (Join-Path $evidence "self-test-packaged.json"))) {
+            throw "Packaged self-test evidence missing"
+          }
+          Get-Content (Join-Path $evidence "self-test-packaged.json")
+      - name: Upload Windows evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: p0-04-windows-evidence
+          path: experiments/p0-04-desktop/evidence-ci/
