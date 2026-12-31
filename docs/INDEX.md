@@ -22,7 +22,7 @@
 | [adr/](adr/README.md) | 32 个独立架构决策记录 | 已确认记录不可静默改写 |
 | [reports/](reports/README.md) | 实际阶段报告及证据索引 | 按真实结果累积 |
 | [templates/](templates/README.md) | 任务、报告、变更与验收模板 | 可迭代 |
-| [planning/](planning/README.md) | GPT 与 Grok Build 的启动及交接流程；P0-03 案例、已批准语义记录与交互旅程；P0-04 Task Brief | 按流程修订；示例材料与 Brief 不升格为已确认需求或正式架构 |
+| [planning/](planning/README.md) | GPT 与 Grok Build 的启动及交接流程；P0-03 案例、已批准语义记录与交互旅程；P0-04 / P0-05 Task Brief | 按流程修订；示例材料与 Brief 不升格为已确认需求或正式架构 |
 | [history/](history/README.md) | 课程交接与完整设计基线归档，仅作追溯 | 不作为动态规范 |
 
 ## 任务路由

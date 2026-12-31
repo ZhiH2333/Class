@@ -21,4 +21,8 @@
 
 ## P0-04 任务说明
 
-- [P0-04-TASK-BRIEF.md](P0-04-TASK-BRIEF.md)：Electron / React / TypeScript / IPC 隔离实验 Task Brief。Product Owner 已于 2026-12-31 批准按该 Brief 实施；批准记录见 [P0-04-BRIEF-APPROVAL.md](../reports/P0-04-BRIEF-APPROVAL.md)。Brief 本身仍不是实施证据，也不是正式架构决策。
+- [P0-04-TASK-BRIEF.md](P0-04-TASK-BRIEF.md)：Electron / React / TypeScript / IPC 隔离实验 Task Brief。Product Owner 已于 2026-12-31 批准按该 Brief 实施；批准记录见 [P0-04-BRIEF-APPROVAL.md](../reports/P0-04-BRIEF-APPROVAL.md)。P0-04 已于 2027-01-01 验收。Brief 本身仍不是实施证据，也不是正式架构决策。
+
+## P0-05 任务说明
+
+- [P0-05-TASK-BRIEF.md](P0-05-TASK-BRIEF.md)：SQLite / 加密 / 迁移隔离实验 Task Brief。当前为 **READY_FOR_REVIEW**。未经 Product Owner 批准不得实施。Brief 本身不是实施证据，也不是正式架构决策。Q-05、Q-06 的关闭时机见该 Brief；在相关业务持久化语义批准前，禁止擅自实现。
