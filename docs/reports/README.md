@@ -1,5 +1,15 @@
 # 阶段报告与证据
 
-当前没有执行过 Phase 0 原型、测试或发布；本目录只有初始状态记录。生成报告时按实际任务命名（示例：P0-01-Repository-Review.md），用 templates/PHASE_REPORT.md；技术验证用 VALIDATION_RECORD，人工检查用 ACCEPTANCE_RECORD。报告不覆盖历史，不复制整套规范，不存真实学生数据或密钥。
+生成报告时按实际任务命名，用 templates/PHASE_REPORT.md；技术验证用 VALIDATION_RECORD，人工检查用 ACCEPTANCE_RECORD。报告不覆盖历史，不复制整套规范，不存真实学生数据或密钥。
+
+| 文件 | 说明 |
+|---|---|
+| [PHASE_0_INITIAL_STATUS.md](PHASE_0_INITIAL_STATUS.md) | 种子包生成时的初始状态快照，不代表当前进度 |
+| [P0-01-Engineering-Baseline-Audit.md](P0-01-Engineering-Baseline-Audit.md) | P0-01 只读审计原报告归档 |
+| [P0-01-ACCEPTANCE.md](P0-01-ACCEPTANCE.md) | P0-01 人工批准及同步授权记录 |
+| [P0-02-Product-Baseline-Reconciliation.md](P0-02-Product-Baseline-Reconciliation.md) | P0-02 产品基线核对报告 |
+| [P0-02-ACCEPTANCE.md](P0-02-ACCEPTANCE.md) | P0-02 人工批准及 P0-02-R1 审查通过记录 |
+| [P0-03-Domain-Interaction-Modeling.md](P0-03-Domain-Interaction-Modeling.md) | P0-03 领域与交互建模报告 |
+| [P0-03-R1-Domain-Model-Reconciliation.md](P0-03-R1-Domain-Model-Reconciliation.md) | P0-03-R1 领域模型修正报告 |
 
 截图、日志、测试产物如确需保存，明确是否可提交、是否已脱敏、对应 commit/环境及来源。大体积 CI 产物可以使用可靠链接与标识，不应猜测路径。状态值遵守 DEFINITION_OF_DONE；报告完成不能代替人工验收。
