@@ -46,12 +46,13 @@ export type ProbeResult<T = unknown> = ProbeSuccess<T> | ProbeFailure
 export interface JobSnapshot {
   currentGeneration: number
   activeWorkerCount: number
+  liveWorkerCount: number
   lastAcceptedJobId: string | null
   lastAcceptedGeneration: number | null
   lastAcceptedPrimes: number | null
   discardedStaleCount: number
   cancelledCount: number
-  lastStatus: 'idle' | 'running' | 'cancelled' | 'completed' | 'stale-discarded'
+  lastStatus: 'idle' | 'running' | 'cancelled' | 'completed' | 'stale-discarded' | 'failed'
 }
 
 export interface RuntimeSnapshot {
