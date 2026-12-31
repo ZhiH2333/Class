@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const appFile = join(root, 'src/renderer/src/App.tsx')
+const evidenceFile = join(root, 'evidence/hmr-check.json')
 const original = readFileSync(appFile, 'utf8')
 const marker = 'P0-04 隔离实验窗口'
 const updated = 'P0-04 热更新已生效'
@@ -47,7 +48,19 @@ async function main() {
   })
   writeFileSync(appFile, original)
   writeFileSync(join(root, 'evidence/hmr-dev-log.txt'), output)
-  process.exit(exitCode)
+
+  let assertionPassed = false
+  try {
+    const evidence = JSON.parse(readFileSync(evidenceFile, 'utf8'))
+    assertionPassed = evidence?.assertion?.passed === true && evidence?.changed === true
+  } catch {
+    assertionPassed = false
+  }
+
+  if (exitCode !== 0 || !assertionPassed) {
+    console.error('HMR check failed')
+    process.exit(1)
+  }
 }
 
 main().catch((error) => {

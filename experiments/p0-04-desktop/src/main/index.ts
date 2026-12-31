@@ -9,6 +9,7 @@ import {
   type RuntimeSnapshot
 } from '../shared/contracts'
 import { JobManager } from './job-manager'
+import { assertHmrResult, assertSelfTestResult } from './self-test-assert'
 import {
   authorizeRequest,
   fail,
@@ -126,11 +127,11 @@ async function handleInvoke(event: Electron.IpcMainInvokeEvent, raw: unknown): P
       if (!payload.success) {
         return fail(request.requestId, 'INVALID_ARGUMENT', 'job.cancel payload is invalid')
       }
-      const snapshot = await jobs.cancel(payload.data.jobId)
-      if (snapshot.lastStatus !== 'cancelled') {
-        return fail(request.requestId, 'CANCELLED', 'No matching active job to cancel')
+      const cancelled = await jobs.cancel(payload.data.jobId)
+      if (!cancelled.cancelled) {
+        return fail(request.requestId, 'CANCELLED', cancelled.reason ?? 'Cancel failed')
       }
-      return { ok: true, requestId: request.requestId, data: snapshot }
+      return { ok: true, requestId: request.requestId, data: cancelled.snapshot }
     }
 
     return fail(request.requestId, 'UNKNOWN_COMMAND', 'Command is not on the Main allow-list')
@@ -156,12 +157,26 @@ async function runHmrCheck(): Promise<void> {
     if (after && after !== before) break
     await new Promise((resolve) => setTimeout(resolve, 200))
   }
+  await new Promise((resolve) => setTimeout(resolve, 500))
+  const paintedTitle = await readTitle()
+  mainWindow.webContents.invalidate()
+  await mainWindow.webContents.capturePage()
+  await new Promise((resolve) => setTimeout(resolve, 200))
   const image = await mainWindow.webContents.capturePage()
-  writeFileSync(
-    join(outDir, 'hmr-check.json'),
-    JSON.stringify({ before, after, changed: after !== before, pid: process.pid }, null, 2)
-  )
+  const payload = {
+    before,
+    after: paintedTitle || after,
+    changed: (paintedTitle || after) !== before,
+    pid: process.pid
+  }
+  const assertion = assertHmrResult(payload)
+  writeFileSync(join(outDir, 'hmr-check.json'), JSON.stringify({ ...payload, assertion }, null, 2))
   writeFileSync(join(outDir, 'hmr-after.png'), image.toPNG())
+  if (!assertion.passed) {
+    console.error(assertion.failures.join('\n'))
+    app.exit(1)
+    return
+  }
   app.quit()
 }
 
@@ -277,8 +292,17 @@ async function runSelfTest(): Promise<void> {
     : join(process.cwd(), 'evidence')
   mkdirSync(outDir, { recursive: true })
   const stamp = runtimeMode()
-  writeFileSync(join(outDir, `self-test-${stamp}.json`), JSON.stringify(result, null, 2))
+  const injectable = result as Record<string, unknown>
+  if (process.argv.includes('--p0-04-self-test-inject-failure')) {
+    injectable.ping = { ok: false, requestId: 'injected', error: { code: 'INTERNAL', message: 'injected failure' } }
+  }
+  const assertion = assertSelfTestResult(injectable, stamp)
+  const evidence = { result: injectable, assertion, mode: stamp }
+  writeFileSync(join(outDir, `self-test-${stamp}.json`), JSON.stringify(evidence, null, 2))
   writeFileSync(join(outDir, `self-test-${stamp}.png`), image.toPNG())
+  if (!assertion.passed) {
+    throw new Error(`Self-test assertions failed: ${assertion.failures.join('; ')}`)
+  }
 }
 
 app.whenReady().then(async () => {
@@ -290,12 +314,12 @@ app.whenReady().then(async () => {
     mainWindow?.webContents.once('did-finish-load', () => {
       setTimeout(() => {
         void runSelfTest()
+          .then(() => {
+            app.exit(0)
+          })
           .catch((error: unknown) => {
             console.error(error)
-            process.exitCode = 1
-          })
-          .finally(() => {
-            app.quit()
+            app.exit(1)
           })
       }, 800)
     })
@@ -303,7 +327,10 @@ app.whenReady().then(async () => {
 
   if (process.argv.includes('--p0-04-hmr-check')) {
     mainWindow?.webContents.once('did-finish-load', () => {
-      void runHmrCheck()
+      void runHmrCheck().catch((error: unknown) => {
+        console.error(error)
+        app.exit(1)
+      })
     })
   }
 })

@@ -44,7 +44,9 @@ jobs:
           if (-not (Test-Path (Join-Path $evidence "self-test-packaged.json"))) {
             throw "Packaged self-test evidence missing"
           }
-          Get-Content (Join-Path $evidence "self-test-packaged.json")
+          $json = Get-Content (Join-Path $evidence "self-test-packaged.json") -Raw | ConvertFrom-Json
+          if ($json.assertion.passed -ne $true) { throw "Packaged self-test assertions failed" }
+          $json | ConvertTo-Json -Depth 8
       - name: Upload Windows evidence
         uses: actions/upload-artifact@v4
         with:

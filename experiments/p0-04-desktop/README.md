@@ -13,6 +13,14 @@
 ```bash
 cd experiments/p0-04-desktop
 pnpm install
+pnpm exec electron --version
+```
+
+若 `pnpm install` 后 Electron 二进制尚未下载（pnpm 可能忽略依赖 build script），再执行：
+
+```bash
+node node_modules/electron/install.js
+pnpm exec electron --version
 ```
 
 如 pnpm 在当前环境阻塞，可改用 `npm install`，并在报告中记录。这仍不是正式包管理器锁定。
@@ -29,8 +37,13 @@ pnpm install
 | 生产构建 | `pnpm build` |
 | 预览生产构建 | `pnpm preview` |
 | 打包 macOS `.app`（不签名、不公证） | `pnpm run pack` |
+| 开发模式自检 | `pnpm exec electron-vite dev -- --p0-04-self-test` |
 | 构建后自检 | `pnpm self-test` |
 | 打包后自检 | `pnpm self-test:pack` |
+| 自检失败负向验证 | `pnpm self-test:negative` |
+| Renderer 热更新检查 | `pnpm hmr-check` |
+
+自检命令在断言失败时以非零退出码结束，并保留 JSON / PNG 诊断证据。`pnpm self-test:negative` 会故意注入错误结果，用于证明失败路径确实失败。
 
 Product Owner 可自行 `pnpm dev` 打开实验窗口，使用界面按钮调试合法 IPC、非法参数、伪造工作空间、未知命令、Worker 启动/取消/过期结果。
 

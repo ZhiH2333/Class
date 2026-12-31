@@ -21,3 +21,4 @@ const child = spawn(binary, ['--p0-04-self-test', `--p0-04-evidence-dir=${eviden
 child.on('exit', (code) => {
   process.exit(code ?? 1)
 })
+
