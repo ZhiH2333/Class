@@ -30,6 +30,7 @@ export class JobManager {
   private discardedStaleCount = 0
   private cancelledCount = 0
   private lastStatus: JobSnapshot['lastStatus'] = 'idle'
+  private readonly cancelledGenerations = new Set<number>()
   private queue: Promise<unknown> = Promise.resolve()
 
   constructor(
@@ -100,6 +101,9 @@ export class JobManager {
     }
 
     const job = this.active
+    // Cancel takes effect as soon as Main accepts the request for this generation.
+    // A later done message for the same generation must not be accepted.
+    this.cancelledGenerations.add(job.generation)
     this.lastStatus = 'cancelled'
     job.worker.postMessage({ type: 'cancel', jobId })
     const exited = await this.waitForExit(job.worker, this.cancelTimeoutMs)
@@ -143,6 +147,10 @@ export class JobManager {
         return
       }
       if (message.type === 'done') {
+        if (this.cancelledGenerations.has(job.generation)) {
+          this.discardedStaleCount += 1
+          return
+        }
         this.lastAcceptedJobId = message.jobId
         this.lastAcceptedGeneration = message.generation
         this.lastAcceptedPrimes = message.primes ?? null
