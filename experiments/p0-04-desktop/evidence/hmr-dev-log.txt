@@ -1,0 +1,33 @@
+vite v8.4.6 building ssr environment for development...
+transforming...
+✓ 6 modules transformed.
+rendering chunks...
+out/main/cpuWorker.js   1.06 kB
+out/main/index.js      14.66 kB
+
+✓ built in 42ms
+
+electron main process built successfully
+
+-----
+
+vite v8.4.6 building ssr environment for development...
+transforming...
+✓ 3 modules transformed.
+rendering chunks...
+out/preload/index.js  0.27 kB
+
+✓ built in 5ms
+
+electron preload scripts built successfully
+
+-----
+
+dev server running for the electron renderer process at:
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+
+starting electron app...
+
+9:39:19 PM [vite] (client) hmr update /src/App.tsx
