@@ -2,5 +2,9 @@
   "before": "P0-04 隔离实验窗口",
   "after": "P0-04 热更新已生效",
   "changed": true,
-  "pid": 4400
+  "pid": 18820,
+  "assertion": {
+    "passed": true,
+    "failures": []
+  }
 }

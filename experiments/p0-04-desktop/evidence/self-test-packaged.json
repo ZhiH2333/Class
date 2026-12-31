@@ -1,123 +1,135 @@
 {
-  "ping": {
-    "ok": true,
-    "requestId": "self-ping",
-    "data": {
-      "pong": "n-1",
-      "trustedWorkspaceId": "ws-demo"
+  "result": {
+    "ping": {
+      "ok": true,
+      "requestId": "self-ping",
+      "data": {
+        "pong": "n-1",
+        "trustedWorkspaceId": "ws-demo"
+      }
+    },
+    "invalid": {
+      "ok": false,
+      "requestId": "self-invalid",
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "ping payload is invalid"
+      }
+    },
+    "unauthorized": {
+      "ok": false,
+      "requestId": "self-unauth",
+      "error": {
+        "code": "UNAUTHORIZED",
+        "message": "Claimed workspace is not the Main-held trusted context"
+      }
+    },
+    "unknown": {
+      "ok": false,
+      "requestId": "self-unknown",
+      "error": {
+        "code": "UNKNOWN_COMMAND",
+        "message": "Command is not on the Main allow-list"
+      }
+    },
+    "privileges": {
+      "hasRequire": false,
+      "hasProcess": false,
+      "hasIpcRenderer": false,
+      "probeKeys": [
+        "invoke"
+      ]
+    },
+    "started": {
+      "ok": true,
+      "requestId": "self-job",
+      "data": {
+        "currentGeneration": 1,
+        "activeWorkerCount": 1,
+        "liveWorkerCount": 1,
+        "lastAcceptedJobId": null,
+        "lastAcceptedGeneration": null,
+        "lastAcceptedPrimes": null,
+        "discardedStaleCount": 0,
+        "cancelledCount": 0,
+        "lastStatus": "running"
+      }
+    },
+    "counterText": "计数 2",
+    "cancelled": {
+      "ok": true,
+      "requestId": "self-cancel",
+      "data": {
+        "currentGeneration": 1,
+        "activeWorkerCount": 0,
+        "liveWorkerCount": 0,
+        "lastAcceptedJobId": null,
+        "lastAcceptedGeneration": null,
+        "lastAcceptedPrimes": null,
+        "discardedStaleCount": 0,
+        "cancelledCount": 1,
+        "lastStatus": "cancelled"
+      }
+    },
+    "staleStart": {
+      "ok": true,
+      "requestId": "self-stale-old",
+      "data": {
+        "currentGeneration": 2,
+        "activeWorkerCount": 1,
+        "liveWorkerCount": 1,
+        "lastAcceptedJobId": null,
+        "lastAcceptedGeneration": null,
+        "lastAcceptedPrimes": null,
+        "discardedStaleCount": 0,
+        "cancelledCount": 1,
+        "lastStatus": "running"
+      }
+    },
+    "freshStart": {
+      "ok": true,
+      "requestId": "self-stale-new",
+      "data": {
+        "currentGeneration": 3,
+        "activeWorkerCount": 1,
+        "liveWorkerCount": 1,
+        "lastAcceptedJobId": null,
+        "lastAcceptedGeneration": null,
+        "lastAcceptedPrimes": null,
+        "discardedStaleCount": 1,
+        "cancelledCount": 1,
+        "lastStatus": "running"
+      }
+    },
+    "snapshot": {
+      "ok": true,
+      "requestId": "self-snapshot-wait-0",
+      "data": {
+        "currentGeneration": 3,
+        "activeWorkerCount": 0,
+        "liveWorkerCount": 0,
+        "lastAcceptedJobId": "job-new",
+        "lastAcceptedGeneration": 3,
+        "lastAcceptedPrimes": 4203,
+        "discardedStaleCount": 1,
+        "cancelledCount": 1,
+        "lastStatus": "completed"
+      }
+    },
+    "runtime": {
+      "ok": true,
+      "requestId": "self-runtime",
+      "data": {
+        "mode": "packaged",
+        "packaged": true,
+        "workerPath": "<app>.unpacked/out/main/cpuWorker.js",
+        "preloadPath": "<app>/out/preload/index.js"
+      }
     }
   },
-  "invalid": {
-    "ok": false,
-    "requestId": "self-invalid",
-    "error": {
-      "code": "INVALID_ARGUMENT",
-      "message": "ping payload is invalid"
-    }
+  "assertion": {
+    "passed": true,
+    "failures": []
   },
-  "unauthorized": {
-    "ok": false,
-    "requestId": "self-unauth",
-    "error": {
-      "code": "UNAUTHORIZED",
-      "message": "Claimed workspace is not the Main-held trusted context"
-    }
-  },
-  "unknown": {
-    "ok": false,
-    "requestId": "self-unknown",
-    "error": {
-      "code": "UNKNOWN_COMMAND",
-      "message": "Command is not on the Main allow-list"
-    }
-  },
-  "privileges": {
-    "hasRequire": false,
-    "hasProcess": false,
-    "hasIpcRenderer": false,
-    "probeKeys": [
-      "invoke"
-    ]
-  },
-  "started": {
-    "ok": true,
-    "requestId": "self-job",
-    "data": {
-      "currentGeneration": 1,
-      "activeWorkerCount": 1,
-      "lastAcceptedJobId": null,
-      "lastAcceptedGeneration": null,
-      "lastAcceptedPrimes": null,
-      "discardedStaleCount": 0,
-      "cancelledCount": 0,
-      "lastStatus": "running"
-    }
-  },
-  "counterText": "计数 2",
-  "cancelled": {
-    "ok": true,
-    "requestId": "self-cancel",
-    "data": {
-      "currentGeneration": 1,
-      "activeWorkerCount": 0,
-      "lastAcceptedJobId": null,
-      "lastAcceptedGeneration": null,
-      "lastAcceptedPrimes": null,
-      "discardedStaleCount": 0,
-      "cancelledCount": 1,
-      "lastStatus": "cancelled"
-    }
-  },
-  "staleStart": {
-    "ok": true,
-    "requestId": "self-stale-old",
-    "data": {
-      "currentGeneration": 2,
-      "activeWorkerCount": 1,
-      "lastAcceptedJobId": null,
-      "lastAcceptedGeneration": null,
-      "lastAcceptedPrimes": null,
-      "discardedStaleCount": 0,
-      "cancelledCount": 1,
-      "lastStatus": "running"
-    }
-  },
-  "freshStart": {
-    "ok": true,
-    "requestId": "self-stale-new",
-    "data": {
-      "currentGeneration": 3,
-      "activeWorkerCount": 1,
-      "lastAcceptedJobId": null,
-      "lastAcceptedGeneration": null,
-      "lastAcceptedPrimes": null,
-      "discardedStaleCount": 1,
-      "cancelledCount": 1,
-      "lastStatus": "running"
-    }
-  },
-  "snapshot": {
-    "ok": true,
-    "requestId": "self-snapshot-wait-0",
-    "data": {
-      "currentGeneration": 3,
-      "activeWorkerCount": 0,
-      "lastAcceptedJobId": "job-new",
-      "lastAcceptedGeneration": 3,
-      "lastAcceptedPrimes": 4203,
-      "discardedStaleCount": 1,
-      "cancelledCount": 1,
-      "lastStatus": "completed"
-    }
-  },
-  "runtime": {
-    "ok": true,
-    "requestId": "self-runtime",
-    "data": {
-      "mode": "packaged",
-      "packaged": true,
-      "workerPath": "<app>.unpacked/out/main/cpuWorker.js",
-      "preloadPath": "<app>/out/preload/index.js"
-    }
-  }
+  "mode": "packaged"
 }

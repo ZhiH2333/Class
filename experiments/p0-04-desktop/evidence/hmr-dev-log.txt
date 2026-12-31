@@ -1,11 +1,11 @@
 vite v8.4.6 building ssr environment for development...
 transforming...
-✓ 6 modules transformed.
+✓ 7 modules transformed.
 rendering chunks...
 out/main/cpuWorker.js   1.06 kB
-out/main/index.js      14.66 kB
+out/main/index.js      20.99 kB
 
-✓ built in 42ms
+✓ built in 60ms
 
 electron main process built successfully
 
@@ -17,7 +17,7 @@ transforming...
 rendering chunks...
 out/preload/index.js  0.27 kB
 
-✓ built in 5ms
+✓ built in 6ms
 
 electron preload scripts built successfully
 
@@ -30,4 +30,4 @@ dev server running for the electron renderer process at:
 
 starting electron app...
 
-9:39:19 PM [vite] (client) hmr update /src/App.tsx
+12:20:06 AM [vite] (client) hmr update /src/App.tsx
