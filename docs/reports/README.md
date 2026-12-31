@@ -11,5 +11,6 @@
 | [P0-02-ACCEPTANCE.md](P0-02-ACCEPTANCE.md) | P0-02 人工批准及 P0-02-R1 审查通过记录 |
 | [P0-03-Domain-Interaction-Modeling.md](P0-03-Domain-Interaction-Modeling.md) | P0-03 领域与交互建模报告 |
 | [P0-03-R1-Domain-Model-Reconciliation.md](P0-03-R1-Domain-Model-Reconciliation.md) | P0-03-R1 领域模型修正报告 |
+| [P0-03-Final-Wrap-up.md](P0-03-Final-Wrap-up.md) | P0-03 最终收尾及 Gitmoji 规范更新报告 |
 
 截图、日志、测试产物如确需保存，明确是否可提交、是否已脱敏、对应 commit/环境及来源。大体积 CI 产物可以使用可靠链接与标识，不应猜测路径。状态值遵守 DEFINITION_OF_DONE；报告完成不能代替人工验收。
