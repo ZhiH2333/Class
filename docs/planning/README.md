@@ -18,3 +18,7 @@
 - [P0-03-SCENARIO-CASES.md](P0-03-SCENARIO-CASES.md)：四大场景合成业务案例与 REQ-018 候选验收
 - [P0-03-SEMANTIC-PROPOSALS.md](P0-03-SEMANTIC-PROPOSALS.md)：已批准业务语义及原选项追溯
 - [P0-03-INTERACTION-JOURNEYS.md](P0-03-INTERACTION-JOURNEYS.md)：最小交互旅程与低保真线框
+
+## P0-04 待审任务说明
+
+- [P0-04-TASK-BRIEF.md](P0-04-TASK-BRIEF.md)：Electron / React / TypeScript / IPC 隔离实验 Task Brief。状态为待审阅，未批准前不得实施。
