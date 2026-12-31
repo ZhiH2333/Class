@@ -6,7 +6,7 @@
 2. 早期 Class 产品策划历史中可恢复的用户选择。
 3. P0-02 收到并确认的《Class 项目完整设计基线与工程交接》（归档见 [Class-Complete-Design-Baseline.md](history/Class-Complete-Design-Baseline.md)）。
 
-明确排除旧同名视频项目。全文是整理而非逐字对话记录。P0-02 已将恢复的已确认产品决策合并进 PRD 与主题规范，并获用户批准；P0-02-R1 独立策划审查通过。P0-03-R1 记录了 Product Owner 于 2026-12-31 批准的 D-03-01 至 D-03-10 及首版最小规则词典。同日 Product Owner 批准新的 Git 工作流：已授权任务范围内可本地 Commit、创建审查分支并推送审查分支；合并至 `main` 与正式发布仍须人工批准。仍未确认的公式、字段、格式和实现细节不在此虚构。
+明确排除旧同名视频项目。全文是整理而非逐字对话记录。P0-02 已将恢复的已确认产品决策合并进 PRD 与主题规范，并获用户批准；P0-02-R1 独立策划审查通过。P0-03-R1 记录了 Product Owner 于 2026-12-31 批准的 D-03-01 至 D-03-10 及首版最小规则词典。同日 Product Owner 批准新的 Git 工作流：已授权任务范围内可本地 Commit、创建审查分支并推送审查分支；合并至 `main` 与正式发布仍须人工批准。同日 Product Owner 批准永久 Git 提交格式为 `:gitmoji: shortmessage`：使用有效 Gitmoji Shortcode，紧接一个空格及简短清晰的说明，建议英文；禁止继续使用 `docs:`、`feat:`、`fix:` 等 Conventional Commits 格式。仍未确认的公式、字段、格式和实现细节不在此虚构。
 
 ## 产品方向（确认摘要）
 

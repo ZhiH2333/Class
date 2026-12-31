@@ -11,7 +11,7 @@
 - 用户创建/选择仓库、确认目标分支及 Agent 可访问范围。P0-01 已核实仓库为 `$HOME/Coding/Class`，分支 `main`。
 - 根目录已导入文档种子包；P0-01 确认当时无业务代码。
 - 策划 Agent 先读取 README、AGENTS、INDEX、DECISION_BASELINE、PRD、OPEN_QUESTIONS、TECH_STACK、本文件。
-- 本阶段边界：已允许隔离原型、安装候选依赖。Product Owner 已批准：Implementation Agent 可在已授权任务范围内自主本地 Commit、创建任务及审查分支，并将审查分支推送至 GitHub。合并至 `main` 仍需人工验收与批准。正式发布必须单独人工批准。禁止未经授权的 Force Push、历史重写及破坏性 Git 操作。Commit 或 Push 不代表任务已经 ACCEPTED。
+- 本阶段边界：已允许隔离原型、安装候选依赖。Product Owner 已批准：Implementation Agent 可在已授权任务范围内自主本地 Commit、创建任务及审查分支，并将审查分支推送至 GitHub。合并至 `main` 仍需人工验收与批准。正式发布必须单独人工批准。禁止未经授权的 Force Push、历史重写及破坏性 Git 操作。Commit 或 Push 不代表任务已经 ACCEPTED。提交说明必须使用 `:gitmoji: shortmessage`，详见 [AGENTS.md](../AGENTS.md) 第 8 节。
 
 ## 3. 工作包
 

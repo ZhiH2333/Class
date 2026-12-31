@@ -19,6 +19,6 @@ PLANNED（待实现）、IN_PROGRESS（实施中）、BLOCKED（阻塞）、IMPL
 
 ## 工程证据
 
-记录提交、环境、命令、结果、测试 ID/路径、测试数据来源，人工验收记录含检查场景、验收者及日期。通过的截图或构建不能替代未跑的实际功能测试。未创建代码、未运行测试时必须报告 PLANNED / NOT_RUN。
+记录提交、环境、命令、结果、测试 ID/路径、测试数据来源，人工验收记录含检查场景、验收者及日期。新增 Commit 的说明须符合 [AGENTS.md](../AGENTS.md) 第 8 节的 `:gitmoji: shortmessage` 格式。通过的截图或构建不能替代未跑的实际功能测试。未创建代码、未运行测试时必须报告 PLANNED / NOT_RUN。
 
 阶段退出需要对应 ROADMAP 门禁及用户批准；Phase 0 退出条件不同于功能 DoD（见 PHASE_0）。正式发布还需 RELEASE_POLICY 的额外门禁。

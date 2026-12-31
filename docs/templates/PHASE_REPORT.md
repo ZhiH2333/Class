@@ -2,6 +2,7 @@
 
 - 日期/报告者：
 - 基线与当前 commit / 工作树：
+- 提交说明（如有新增 Commit）：须为 `:gitmoji: shortmessage`
 - 环境、运行平台、工具版本：
 - 用户授权范围：
 - 总体状态：NOT_STARTED / IN_PROGRESS / BLOCKED / READY_FOR_REVIEW / ACCEPTED（ACCEPTED 仅有人工批准时使用）

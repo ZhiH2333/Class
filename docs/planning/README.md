@@ -1,6 +1,6 @@
 # 策划与执行交接
 
-固定协作模式：用户批准 → GPT 策划 → Grok Build 实施 → GPT 根据实际证据审查 → 用户批准阶段门禁。仓库记录事实，Prompt 仅指定当次任务。已授权任务范围内，Implementation Agent 可本地 Commit 并推送审查分支；合并至 `main` 与正式发布仍须人工批准。
+固定协作模式：用户批准 → GPT 策划 → Grok Build 实施 → GPT 根据实际证据审查 → 用户批准阶段门禁。仓库记录事实，Prompt 仅指定当次任务。已授权任务范围内，Implementation Agent 可本地 Commit 并推送审查分支；合并至 `main` 与正式发布仍须人工批准。提交说明必须使用 `:gitmoji: shortmessage`，详见 [AGENTS.md](../../AGENTS.md) 第 8 节。
 
 1. 用户把种子包放入新仓库，分享授权访问方式或仓库快照；不分享密码、真实学生资料或发布 Token。
 2. 在新 GPT 对话粘贴 [PHASE_0_PROMPT](PHASE_0_PROMPT.md) 的正文，提供仓库地址或上传压缩包。策划 GPT 先审查，不重新生成或覆盖整套文档。

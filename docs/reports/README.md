@@ -1,6 +1,6 @@
 # 阶段报告与证据
 
-生成报告时按实际任务命名，用 templates/PHASE_REPORT.md；技术验证用 VALIDATION_RECORD，人工检查用 ACCEPTANCE_RECORD。报告不覆盖历史，不复制整套规范，不存真实学生数据或密钥。
+生成报告时按实际任务命名，用 templates/PHASE_REPORT.md；技术验证用 VALIDATION_RECORD，人工检查用 ACCEPTANCE_RECORD。报告不覆盖历史，不复制整套规范，不存真实学生数据或密钥。报告中的历史提交说明按当时实际记录保留；新增 Commit 使用 `:gitmoji: shortmessage`。
 
 | 文件 | 说明 |
 |---|---|

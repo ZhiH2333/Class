@@ -25,4 +25,5 @@
 
 ## 交付
 [文件、报告、RTM 项、复现步骤；任务结束状态 PASS/FAIL/NOT_RUN/BLOCKED/N/A]
+如本任务授权提交，Commit 说明必须使用 `:gitmoji: shortmessage`，禁止 `docs:`、`feat:`、`fix:` 等 Conventional Commits 格式。
 如遇规范冲突、未批准重大选择或缺失能力，停止受影响工作并报告。禁止伪造完成。

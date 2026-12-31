@@ -7,4 +7,4 @@
 - [VALIDATION_RECORD](VALIDATION_RECORD.md)：技术选型实验和平台验证。
 - [ACCEPTANCE_RECORD](ACCEPTANCE_RECORD.md)：人工验收记录。
 
-模板中的方括号是待填事项，不是实际项目数据。不要将模板勾选成报告结果；实际报告放在 docs/reports 或经批准的位置。
+模板中的方括号是待填事项，不是实际项目数据。不要将模板勾选成报告结果；实际报告放在 docs/reports 或经批准的位置。任务如授权提交，Commit 说明必须使用 `:gitmoji: shortmessage`，详见 [AGENTS.md](../../AGENTS.md) 第 8 节。

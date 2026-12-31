@@ -16,7 +16,7 @@
 2. 阅读 [AGENTS.md](AGENTS.md)、[文档索引](docs/INDEX.md) 与当前任务引用的规范。
 3. 策划 Agent 核对范围、建立实施任务，经用户确认后将任务 Prompt 交给执行 Agent。
 4. 执行 Agent 按授权完成调查、文档或已批准的隔离实验，并填写报告；未经批准不进入 Phase 1 或全量产品开发。
-5. 已授权任务范围内，Implementation Agent 可本地 Commit、创建审查分支并推送审查分支。合并至 `main` 与正式发布仍须人工批准。Commit 或 Push 不代表任务已经 ACCEPTED。
+5. 已授权任务范围内，Implementation Agent 可本地 Commit、创建审查分支并推送审查分支。合并至 `main` 与正式发布仍须人工批准。Commit 或 Push 不代表任务已经 ACCEPTED。提交说明必须使用 `:gitmoji: shortmessage` 格式，详见 [AGENTS.md](AGENTS.md) 第 8 节。
 
 ## 文档入口
 

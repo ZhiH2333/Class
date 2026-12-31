@@ -77,3 +77,15 @@ Product Owner 于 2026-12-31 批准以下权限。Commit 或 Push 不代表任�
 - 正式发布必须经过单独人工批准。
 - 禁止未经授权的 Force Push、历史重写及破坏性 Git 操作。
 - 提交前须检查拟提交内容，不得公开真实学生资料、密钥、Token、密码或不必要的本机个人信息。
+
+### 提交说明格式
+
+Product Owner 于 2026-12-31 批准永久采用以下 Git 提交格式：
+
+```text
+:gitmoji: shortmessage
+```
+
+- 所有后续 Commit 必须使用有效的 Gitmoji Shortcode，紧接一个空格及简短、清晰的提交说明。建议使用英文。
+- 禁止使用 `docs:`、`feat:`、`fix:` 等 Conventional Commits 前缀。
+- 历史报告中的实际提交记录保持原样，不得伪造或静默改写。已公开分支上的既有提交说明不通过重写历史来“修正”。

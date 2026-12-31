@@ -37,4 +37,4 @@
 | CI / 发布 / 更新 | RELEASE_POLICY、TEST_STRATEGY、DATA_SECURITY、ADR 26–30 |
 | 需求验收 / Agent 治理 | TRACEABILITY、DEFINITION_OF_DONE、ADR 31–32、相关报告 |
 
-每次任务结束只更新相关权威文档与追踪表，避免将正文复制到阶段报告。以 commit、文件路径、命令和测试结果交接。
+每次任务结束只更新相关权威文档与追踪表，避免将正文复制到阶段报告。以 commit、文件路径、命令和测试结果交接。新增 Commit 说明遵守 [AGENTS.md](../AGENTS.md) 第 8 节的 Gitmoji 格式。
