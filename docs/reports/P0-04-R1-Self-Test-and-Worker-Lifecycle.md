@@ -1,8 +1,12 @@
 # P0-04-R1 自检可靠性与 Worker 生命周期修正报告
 
 - 日期/报告者：2027-01-01 / Implementation Agent（Grok Build）
-- 基线与当前 commit / 工作树：审查基线 `b5412c16367f1b828e29ce5e68395699ef37b242`。实施分支 `review/p0-04`。本报告写入时修正尚未全部提交；最终审查以推送后的分支 HEAD 为准。`main` 保持 `fd3a16223d471db83f1151ccb540349a114011e3`。
-- 提交说明（如有新增 Commit）：随后按 Gitmoji 提交。
+- 基线与当前 commit / 工作树：审查基线 `b5412c16367f1b828e29ce5e68395699ef37b242`。实施分支 `review/p0-04`。Windows 证据对应 `48fbd4b94de285e6186a0e28ac3f3d8fc03371a3`。本报告更新随后提交。`main` 保持 `fd3a16223d471db83f1151ccb540349a114011e3`。
+- 提交说明（如有新增 Commit）：
+  - `0b33e74` `:bug: fix p0-04 worker lifecycle races`
+  - `0ead75a` `:white_check_mark: assert p0-04 self-test failures`
+  - `0c535eb` `:camera_flash: refresh p0-04 r1 runtime evidence`
+  - `48fbd4b` `:memo: record p0-04 r1 review evidence`
 - 环境、运行平台、工具版本：macOS 27.3 arm64；Node.js v24.11.0；pnpm 10.33.0；Electron 45.8.3。
 - 用户授权范围：P0-04-R1 定向修正 R-01、R-02。不扩大实验范围，不引入正式业务代码，不修改 ADR 决策含义，不关闭 Q-05、Q-06。
 - 总体状态：**READY_FOR_REVIEW**。Class Phase 0 **未完成**。
@@ -33,7 +37,7 @@
 | R-02-AC01 | 并发与生命周期回归 | macOS | 19 测试通过 | PASS | `pnpm test` |
 | R-02-AC02 | 打包后 Worker 复测 | macOS | `.app` 自检通过 | PASS | `evidence/self-test-packaged.*` |
 | 回归 | 原 P0-04 窗口/IPC/打包 | macOS | 开发、构建、`.app` 复测通过 | PASS | evidence |
-| Windows | Actions | windows-latest | 待最终 commit 对应 run | NOT_RUN | 推送后补记 |
+| Windows | Actions run `52998736125` | windows-latest | 对应 `48fbd4b`；19 测试通过；打包自检 assertion.passed=true | PASS | `evidence/windows/`；[run 52998736125](https://github.com/ZhiH2333/Class/actions/runs/52998736125) |
 | 治理 | REQ / Q-05 / Q-06 / ADR | 仓库 | REQ 仍 PLANNED；Q-05/Q-06 仍 PARTIAL；ADR 未改 | PASS | 文档核对 |
 
 ## 自审与修复
@@ -52,13 +56,12 @@
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| Windows 最终 commit 证据 | NOT_RUN | 推送后补跑并回填 |
 | 签名公证 | N/A | 本次不要求 |
 | Q-05 / Q-06 | PARTIAL | 保持未关闭 |
 | P0-05 | 未授权 | 不得启动 |
 
 ## 是否达到阶段门禁
 
-R-01、R-02 的 macOS 修正与回归已完成。最终状态只能为 **READY_FOR_REVIEW**。不合并 `main`，不进入 P0-05。
+R-01、R-02 的 macOS 修正与回归已完成，Windows Actions 已按 `48fbd4b` 重跑并通过。最终状态只能为 **READY_FOR_REVIEW**。不合并 `main`，不进入 P0-05。
 
 人工批准：待确认。

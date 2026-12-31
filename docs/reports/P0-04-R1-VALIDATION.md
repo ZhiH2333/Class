@@ -6,8 +6,8 @@
 - 环境（平台/CPU/运行时/工具版本）：macOS 27.3 arm64；Node.js v24.11.0；pnpm 10.33.0；Electron 45.8.3。Windows 以本轮审查分支最终 commit 对应的 Actions 为准。
 - 合成输入、实验文件/commit、执行命令：审查基线 `b5412c16367f1b828e29ce5e68395699ef37b242`。仅使用合成探测数据。
 - 预置验收标准：R-01、R-02 及原 P0-04 回归项。
-- 实际输出/退出码：见下文。Windows 结果在推送后补记。
-- 结果：macOS 回归 PASS。Windows 待本轮 Actions。
+- 实际输出/退出码：见下文。Windows 证据对应 commit `48fbd4b94de285e6186a0e28ac3f3d8fc03371a3`，Actions run `52998736125`。
+- 结果：macOS 回归 PASS。Windows 构建与打包运行 PASS。
 - 局限、未验证平台、失败分析：未做签名公证。候选工具仍未锁定。
 - 复现步骤及证据位置：`experiments/p0-04-desktop/README.md`；`experiments/p0-04-desktop/evidence/`。
 - 推荐/替代方案（不等于批准）：无新选型建议。
@@ -24,7 +24,9 @@
 | 开发模式自检 | `pnpm exec electron-vite dev -- --p0-04-self-test ...` | macOS | 退出码 0；mode=`development` | PASS |
 | HMR | `pnpm hmr-check` | macOS | 退出码 0；标题变为“P0-04 热更新已生效”；截图已核对 | PASS |
 | 打包后自检 | `pnpm run pack` 后 `node scripts/run-packaged-self-test.mjs` | macOS | 实际启动 `.app`；mode=`packaged`；断言通过 | PASS |
-| Windows | 待本轮 push 后 Actions | windows-latest | 尚未写入最终 run id | NOT_RUN |
+| Windows 测试 | Actions `pnpm test` | windows-latest | 19 测试通过 | PASS |
+| Windows 构建 | Actions：`pnpm build` 与 `electron-builder --dir --win` | windows-latest | run `52998736125` 对应步骤成功 | PASS |
+| Windows 运行 | Actions：启动打包 exe 自检 | windows-latest | `assertion.passed=true`；证据已下载到 `evidence/windows/` | PASS |
 
 ## 关键观察
 
