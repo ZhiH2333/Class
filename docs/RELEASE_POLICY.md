@@ -1,6 +1,6 @@
 # 版本、CI/CD、发布与更新规范
 
-依据 ADR 27–29。Class 已确认自动化 CI + 人工确认发布，并使用 GitHub Releases 与 CD 分发、应用自动检查更新且由教师决定安装。当前未有仓库、流水线或发布配置的实证。本规范不承诺具体 GitHub/Electron 工具版本。
+依据 ADR 27–29。Class 已确认自动化 CI + 人工确认发布，并使用 GitHub Releases 与 CD 分发、应用自动检查更新且由教师决定安装。远程仓库已存在；截至 P0-02，仍无流水线或发布配置的实证。用户已批准以 GitHub Actions 云端 CI 验证 Windows 等平台，但 workflow 尚未建立或实跑。本规范不承诺具体 GitHub/Electron 工具版本。通过 CI 不代表允许正式发布。审查分支 Push 也不代表允许合并至 `main` 或正式发布。
 
 ## 1. CI 与 CD
 

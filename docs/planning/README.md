@@ -1,6 +1,6 @@
 # 策划与执行交接
 
-固定协作模式：用户批准 → GPT 策划 → Grok Build 实施 → GPT 根据实际证据审查 → 用户批准阶段门禁。仓库记录事实，Prompt 仅指定当次任务。
+固定协作模式：用户批准 → GPT 策划 → Grok Build 实施 → GPT 根据实际证据审查 → 用户批准阶段门禁。仓库记录事实，Prompt 仅指定当次任务。已授权任务范围内，Implementation Agent 可本地 Commit 并推送审查分支；合并至 `main` 与正式发布仍须人工批准。
 
 1. 用户把种子包放入新仓库，分享授权访问方式或仓库快照；不分享密码、真实学生资料或发布 Token。
 2. 在新 GPT 对话粘贴 [PHASE_0_PROMPT](PHASE_0_PROMPT.md) 的正文，提供仓库地址或上传压缩包。策划 GPT 先审查，不重新生成或覆盖整套文档。
@@ -10,3 +10,11 @@
 6. [REVIEW_PROMPT](REVIEW_PROMPT.md) 用于下一轮审查（简体中文）。通过阶段门禁后，才制订下一阶段 Prompt。
 
 新模型或新对话也遵守相同工作流；长期规范的变更通过仓库更新，不依赖某个模型的聊天记忆。
+
+## P0-03 建模材料
+
+以下文件记录 P0-03 的合成案例、业务语义和概念旅程。案例与旅程仍是示例；D-03-01 至 D-03-10 已由 Product Owner 批准：
+
+- [P0-03-SCENARIO-CASES.md](P0-03-SCENARIO-CASES.md)：四大场景合成业务案例与 REQ-018 候选验收
+- [P0-03-SEMANTIC-PROPOSALS.md](P0-03-SEMANTIC-PROPOSALS.md)：已批准业务语义及原选项追溯
+- [P0-03-INTERACTION-JOURNEYS.md](P0-03-INTERACTION-JOURNEYS.md)：最小交互旅程与低保真线框
