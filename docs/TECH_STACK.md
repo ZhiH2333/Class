@@ -1,6 +1,6 @@
 # 技术栈与候选依赖
 
-状态：方向已确认；没有任何具体依赖版本或运行验证结果。Phase 0 要查阅当前官方文档、许可证、发行渠道和平台支持，再通过独立实验确认。此表不得当作锁定清单。
+状态：方向已确认。P0-04 已在隔离目录对 Electron / React / TypeScript / IPC / Worker / 构建打包做候选实验，详见 [P0-04-VALIDATION.md](reports/P0-04-VALIDATION.md)。这些版本与工具仍是候选，**尚未锁定**。此表不得当作锁定清单。
 
 | 范围 | 已确认方向 | 待验证项目 |
 |---|---|---|
@@ -24,3 +24,18 @@
 对每个候选：官方文档链接和查阅日期、版本与许可证、用例及约束、合成数据最小实验、Windows/macOS 实际验证状态、替代方案、维护负担、具体风险、是否推荐。通过验证才锁定版本；锁文件必须与已批准构建方案相符。未经验证的依赖禁止标成通过；无法获得实际平台的检查标 NOT_RUN/BLOCKED，而非假定兼容。
 
 Phase 0 不需要一次性安装所有候选，也不允许将临时实验代码直接当作生产骨架。依赖升级需回归测试以及迁移/构建兼容检查。
+
+## P0-04 候选实验记录（未锁定）
+
+查阅日期：2026-12-31。实验目录：`experiments/p0-04-desktop/`。
+
+| 候选 | 实验版本 | 许可证 | macOS | Windows | 说明 |
+|---|---|---|---|---|---|
+| Electron | 45.8.3 | MIT | 开发/构建/`.app` 运行 PASS | Actions 打包 exe 运行 PASS | 未签名、未公证 |
+| React | 19.3.1 | MIT | 窗口渲染 PASS | 打包窗口渲染 PASS | 仅实验界面 |
+| TypeScript | 5.9.3 | Apache-2.0 | typecheck PASS | CI typecheck PASS | 类型检查不替代运行时校验 |
+| electron-vite | 6.0.0 | MIT | 开发 HMR 与生产构建 PASS | CI 构建 PASS | 候选构建工具 |
+| electron-builder | 26.18.0 | MIT | dir `.app` PASS | dir unpacked PASS | 候选打包工具 |
+| Zod | 4.6.7 | MIT | IPC 运行时校验 PASS | 打包自检 PASS | 候选 schema 库 |
+| Vitest | 5.1.2 | MIT | 9 测试 PASS | CI 9 测试 PASS | 候选测试库 |
+| pnpm | 10.33.0 | — | 本实验优先使用 | CI 使用 | 不是 Q-18 最终决定 |
