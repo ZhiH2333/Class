@@ -1,7 +1,8 @@
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { resetExperimentRuntimeDir } from './safe-runtime.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const evidenceDir = join(root, 'evidence')
@@ -15,8 +16,7 @@ if (!existsSync(binary)) {
   process.exit(1)
 }
 
-rmSync(runtimeDir, { recursive: true, force: true })
-mkdirSync(runtimeDir, { recursive: true })
+resetExperimentRuntimeDir(runtimeDir, root)
 mkdirSync(evidenceDir, { recursive: true })
 
 function run(args) {

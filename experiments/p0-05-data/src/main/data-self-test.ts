@@ -1,10 +1,11 @@
-import { mkdirSync, rmSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readFileSync, rmSync, unlinkSync } from 'node:fs'
+import { basename, dirname, join, resolve } from 'node:path'
 import Database from 'better-sqlite3-multiple-ciphers'
 import { backupWorkspace, restoreWorkspace } from '../data/backup'
 import { openEncryptedDatabase } from '../data/driver'
 import { generateDatabaseKey, generateRecoverySecret, UnavailableKeyProtector } from '../data/keys'
 import { migrateDatabase, readSchemaVersion } from '../data/migrate'
+import { resetExperimentRuntimeDir } from '../data/runtime-safety'
 import { SYNTHETIC_MARKER } from '../data/schema'
 import { loadSealedDatabaseKey } from '../data/sealed-store'
 import { openProtectedWorkspace } from '../data/session'
@@ -16,19 +17,33 @@ export interface DataSelfTestResult {
   encryptedQueryOk: boolean
   missingKeyRejected: boolean
   wrongKeyRejected: boolean
-  keystoreRoundTrip: boolean
-  keystoreUnavailableFailClosed: boolean
+  osKeystoreRoundTrip: boolean
+  simulatedKeystoreUnavailableFailClosed: boolean
+  existingDatabaseMissingKeyFailClosed: boolean
   migrationOk: boolean
   backupRestoreOk: boolean
   workspaceIsolationOk: boolean
+}
+
+export function experimentRootFromRuntime(runtimeDir: string): string {
+  let current = resolve(runtimeDir)
+  while (true) {
+    if (basename(current) === 'p0-05-data' && basename(dirname(current)) === 'experiments') {
+      return current
+    }
+    const parent = dirname(current)
+    if (parent === current) {
+      throw new Error('unable to resolve P0-05 experiment root from runtime directory')
+    }
+    current = parent
+  }
 }
 
 export async function runDataSelfTest(options: {
   runtimeDir: string
   protector: KeyProtector
 }): Promise<DataSelfTestResult> {
-  rmSync(options.runtimeDir, { recursive: true, force: true })
-  mkdirSync(options.runtimeDir, { recursive: true })
+  resetExperimentRuntimeDir(options.runtimeDir, experimentRootFromRuntime(options.runtimeDir))
   const nativeModuleLoaded = typeof Database === 'function'
 
   const alpha = await openProtectedWorkspace({
@@ -67,9 +82,10 @@ export async function runDataSelfTest(options: {
     workspaceId: 'ws-alpha',
     protector: options.protector
   })
-  const keystoreRoundTrip = listProbeLabels(reopened).includes(SYNTHETIC_MARKER)
+  const osKeystoreRoundTrip = listProbeLabels(reopened).includes(SYNTHETIC_MARKER)
+  reopened.db.close()
 
-  let keystoreUnavailableFailClosed = false
+  let simulatedKeystoreUnavailableFailClosed = false
   try {
     await openProtectedWorkspace({
       root: join(options.runtimeDir, 'unavailable'),
@@ -77,7 +93,22 @@ export async function runDataSelfTest(options: {
       protector: new UnavailableKeyProtector()
     })
   } catch {
-    keystoreUnavailableFailClosed = true
+    simulatedKeystoreUnavailableFailClosed = true
+  }
+
+  let existingDatabaseMissingKeyFailClosed = false
+  const sealedPath = join(options.runtimeDir, 'ws-alpha', 'sealed-key.json')
+  const beforeDb = readFileSync(alpha.dbPath)
+  unlinkSync(sealedPath)
+  try {
+    await openProtectedWorkspace({
+      root: options.runtimeDir,
+      workspaceId: 'ws-alpha',
+      protector: options.protector
+    })
+  } catch {
+    existingDatabaseMissingKeyFailClosed =
+      !existsSync(sealedPath) && readFileSync(alpha.dbPath).equals(beforeDb)
   }
 
   const migratePath = join(options.runtimeDir, 'migrate.db')
@@ -91,9 +122,14 @@ export async function runDataSelfTest(options: {
   const migrationOk = readSchemaVersion(migrateDb) === 3
   migrateDb.close()
 
+  const backupSource = openEncryptedDatabase({
+    path: alpha.dbPath,
+    key: alphaKey,
+    createIfMissing: false
+  })
   const backupDir = join(options.runtimeDir, 'backup')
   backupWorkspace({
-    db: reopened.db,
+    db: backupSource,
     destinationDir: backupDir,
     workspaceId: 'ws-alpha',
     databaseKey: alphaKey,
@@ -106,7 +142,7 @@ export async function runDataSelfTest(options: {
     databaseKey: alphaKey
   })
   const backupRestoreOk = restored.schemaVersion === 3 && restored.labels.includes(SYNTHETIC_MARKER)
-  reopened.db.close()
+  backupSource.close()
 
   const beta = openWorkspace({
     root: options.runtimeDir,
@@ -114,10 +150,10 @@ export async function runDataSelfTest(options: {
     key: generateDatabaseKey()
   })
   insertProbeItem(beta, { id: 'item-b', workspaceId: 'ws-beta', label: 'beta-row' })
-  const alphaAgain = await openProtectedWorkspace({
+  const alphaAgain = openWorkspace({
     root: options.runtimeDir,
     workspaceId: 'ws-alpha',
-    protector: options.protector
+    key: alphaKey
   })
   const workspaceIsolationOk =
     listProbeLabels(alphaAgain).includes(SYNTHETIC_MARKER) &&
@@ -131,8 +167,9 @@ export async function runDataSelfTest(options: {
     encryptedQueryOk,
     missingKeyRejected,
     wrongKeyRejected,
-    keystoreRoundTrip,
-    keystoreUnavailableFailClosed,
+    osKeystoreRoundTrip,
+    simulatedKeystoreUnavailableFailClosed,
+    existingDatabaseMissingKeyFailClosed,
     migrationOk,
     backupRestoreOk,
     workspaceIsolationOk
@@ -143,7 +180,9 @@ export async function prepareRestartFixture(options: {
   runtimeDir: string
   protector: KeyProtector
 }): Promise<void> {
-  rmSync(join(options.runtimeDir, 'ws-restart'), { recursive: true, force: true })
+  resetExperimentRuntimeDir(options.runtimeDir, experimentRootFromRuntime(options.runtimeDir))
+  const restartWorkspace = join(options.runtimeDir, 'ws-restart')
+  rmSync(restartWorkspace, { recursive: true, force: true })
   const handle = await openProtectedWorkspace({
     root: options.runtimeDir,
     workspaceId: 'ws-restart',

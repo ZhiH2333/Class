@@ -32,3 +32,5 @@ experiments/**/runtime-ci/
 experiments/**/tmp-data/
 experiments/**/sealed-key.json
 experiments/**/wrapped-key.json
+experiments/**/*.writes-blocked
+experiments/**/*.crash-evidence.json

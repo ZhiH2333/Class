@@ -17,9 +17,12 @@ export function assertSelfTestResult(result: unknown, expectedMode: string): Ass
   if (result.encryptedQueryOk !== true) failures.push('encrypted query assertion failed')
   if (result.missingKeyRejected !== true) failures.push('missing key assertion failed')
   if (result.wrongKeyRejected !== true) failures.push('wrong key assertion failed')
-  if (result.keystoreRoundTrip !== true) failures.push('keystore round-trip assertion failed')
-  if (result.keystoreUnavailableFailClosed !== true) {
-    failures.push('keystore fail-closed assertion failed')
+  if (result.osKeystoreRoundTrip !== true) failures.push('OS keystore round-trip assertion failed')
+  if (result.simulatedKeystoreUnavailableFailClosed !== true) {
+    failures.push('simulated keystore fail-closed assertion failed')
+  }
+  if (result.existingDatabaseMissingKeyFailClosed !== true) {
+    failures.push('existing database missing-key assertion failed')
   }
   if (result.migrationOk !== true) failures.push('migration assertion failed')
   if (result.backupRestoreOk !== true) failures.push('backup restore assertion failed')

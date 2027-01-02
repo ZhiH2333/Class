@@ -49,7 +49,9 @@ node node_modules/electron/install.js
 
 - 主路径：`better-sqlite3-multiple-ciphers` + Kysely + Electron `safeStorage`
 - 加密备份：`VACUUM INTO`。候选驱动自带的 `.backup()` 在加密源/目标不兼容时失败，已记录为限制
+- 升级入口：先做一致性备份并验证，再显式迁移；备份失败不得开始迁移；失败后阻止正常写入
 - 可移植恢复：scrypt + AES-256-GCM 包装数据库密钥；目录复制不等于跨机验证
+- 已有数据库缺失密封密钥时 fail-closed，不得生成替代密钥
 - 对照：`node:sqlite` 无加密；`@journeyapps/sqlcipher` 6.0.0 官方声明不支持 Windows，本实验未安装
 
 ## 回滚

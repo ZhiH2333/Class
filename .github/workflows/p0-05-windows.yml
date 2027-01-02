@@ -39,6 +39,9 @@ jobs:
           if (-not (Test-Path $exe)) { throw "Packaged exe not found: $exe" }
           $evidence = Join-Path (Get-Location) "evidence-ci"
           $runtime = Join-Path (Get-Location) "runtime-ci"
+          $experimentRoot = (Get-Location).Path
+          if (-not $runtime.StartsWith($experimentRoot)) { throw "runtime-ci escaped experiment root" }
+          if ((Split-Path $runtime -Leaf) -ne "runtime-ci") { throw "refusing to clean unexpected runtime path" }
           New-Item -ItemType Directory -Force -Path $evidence | Out-Null
           if (Test-Path $runtime) { Remove-Item -Recurse -Force $runtime }
           New-Item -ItemType Directory -Force -Path $runtime | Out-Null
