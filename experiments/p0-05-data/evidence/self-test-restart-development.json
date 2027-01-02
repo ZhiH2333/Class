@@ -1,0 +1,10 @@
+{
+  "result": {
+    "restartReadOk": true,
+    "restartQueryOk": true
+  },
+  "assertion": {
+    "passed": true,
+    "failures": []
+  }
+}
