@@ -17,6 +17,7 @@
     "self-test": "electron-vite build && electron ./out/main/index.js --p0-05-self-test",
     "self-test:pack": "pnpm run pack && node scripts/run-packaged-self-test.mjs",
     "self-test:negative": "pnpm build && node scripts/run-self-test-negative.mjs",
+    "build:crash-worker": "node scripts/build-crash-worker.mjs",
     "rebuild:electron": "electron-builder install-app-deps"
   },
   "dependencies": {
