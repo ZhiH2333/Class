@@ -1,8 +1,9 @@
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { DataLayerError } from './errors'
 import { generateDatabaseKey, type KeyProtector } from './keys'
 import { loadSealedDatabaseKey, saveSealedDatabaseKey } from './sealed-store'
-import { openWorkspace, type WorkspaceHandle } from './workspace'
+import { openWorkspace, workspaceDatabaseExists, type WorkspaceHandle } from './workspace'
 
 export async function openProtectedWorkspace(options: {
   root: string
@@ -22,6 +23,12 @@ export async function openProtectedWorkspace(options: {
     if (!(error instanceof DataLayerError) || error.code !== 'SEALED_KEY_MISSING') {
       throw error
     }
+    if (workspaceDatabaseExists(options.root, options.workspaceId)) {
+      throw new DataLayerError(
+        'SEALED_KEY_MISSING',
+        'existing database is missing its sealed key; refusing to generate a replacement'
+      )
+    }
     key = generateDatabaseKey()
     await saveSealedDatabaseKey(sealedPath, options.protector, key)
   }
@@ -32,4 +39,8 @@ export async function openProtectedWorkspace(options: {
     key,
     supportedVersion: options.supportedVersion
   })
+}
+
+export function sealedKeyExists(root: string, workspaceId: string): boolean {
+  return existsSync(join(root, workspaceId, 'sealed-key.json'))
 }
