@@ -18,6 +18,8 @@ cd experiments/p0-05-data
 pnpm install
 ```
 
+`better-sqlite3-multiple-ciphers` 使用随包发布的 N-API prebuild。不要把它列入会触发 `node-gyp rebuild` 的强制构建依赖；Windows runner 当前无法用该源码重建路径找到可用的 Visual Studio。
+
 若原生模块或 Electron 二进制因 pnpm 忽略 build script 而未就绪：
 
 ```bash
