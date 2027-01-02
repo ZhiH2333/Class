@@ -21,3 +21,14 @@ experiments/**/*.blockmap
 
 # Accidental pack tarballs
 experiments/**/*.tgz
+
+# P0-05 local databases, sealed keys, and runtime files
+experiments/**/*.db
+experiments/**/*.db-wal
+experiments/**/*.db-shm
+experiments/**/*.sqlite
+experiments/**/runtime/
+experiments/**/runtime-ci/
+experiments/**/tmp-data/
+experiments/**/sealed-key.json
+experiments/**/wrapped-key.json
