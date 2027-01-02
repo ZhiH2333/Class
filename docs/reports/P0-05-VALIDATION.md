@@ -9,7 +9,7 @@
   - 备份：SQLite Backup API https://www.sqlite.org/backup.html ；本实验加密库实测 `.backup()` 因源/目标加密方案不兼容失败，改用 `VACUUM INTO`
   - 对照：Node `node:sqlite` https://nodejs.org/api/sqlite.html ，官方文档无加密 API；本机实测明文落盘
   - 筛选未安装：`@journeyapps/sqlcipher` 6.0.0，BSD-3-Clause，官方 README 写明 Windows 不受支持；Drizzle 官方文档支持 better-sqlite3，本实验未安装，因主路径已接通 Kysely；未加密 `better-sqlite3` 只能作负向对照
-- 环境（平台/CPU/运行时/工具版本）：macOS 27.3 arm64；Node.js v24.11.0；pnpm 10.33.0；Electron 45.8.3。Windows 证据来自 GitHub Actions `windows-latest`，Node.js v24.24.0，run `53298494699`，对应 commit `b4aa36b8f5b471d96dccc55738773885f5296a42`。
+- 环境（平台/CPU/运行时/工具版本）：macOS 27.3 arm64；Node.js v24.11.0；pnpm 10.33.0；Electron 45.8.3。Windows 证据来自 GitHub Actions `windows-latest`，Node.js v24.24.0，run `53298494699`，对应 commit `b4aa36b8f5b471d96dccc55738773885f5296a42`。审查分支最终 HEAD 的回归 run 为 `53298753490`。
 - 合成输入、实验文件/commit、执行命令：仅使用 `ws-alpha`、`ws-beta`、`marker-plain-probe` 等探测数据。实验目录 `experiments/p0-05-data/`。
 - 预置验收标准：见 Task Brief 与 Product Owner 2027-01-02 补充验收。纯 Node 结果不得单独作为通过依据。
 - 实际输出/退出码：见下文。
