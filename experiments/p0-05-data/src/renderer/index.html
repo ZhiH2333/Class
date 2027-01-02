@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Class P0-05 Experiment</title>
+    <style>
+      body { font-family: sans-serif; margin: 24px; }
+      code { background: #f3f3f3; padding: 2px 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>P0-05 隔离数据实验</h1>
+    <p>本窗口只显示实验探测信息，不是正式产品界面。</p>
+    <pre id="status">等待 Main 探测…</pre>
+    <script>
+      window.classProbe
+        .invoke({ requestId: 'ui-runtime', command: 'runtime' })
+        .then((result) => {
+          document.getElementById('status').textContent = JSON.stringify(result, null, 2)
+        })
+        .catch((error) => {
+          document.getElementById('status').textContent = String(error)
+        })
+    </script>
+  </body>
+</html>
