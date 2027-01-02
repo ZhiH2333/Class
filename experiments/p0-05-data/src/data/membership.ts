@@ -1,5 +1,6 @@
 import type { ExperimentDatabase } from './driver'
 import { DataLayerError } from './errors'
+import { assertWritesAllowed } from './write-guard'
 
 export interface AuthorityRecord {
   id: string
@@ -17,8 +18,72 @@ export interface MembershipRow {
   sourceRecordId: string
 }
 
-export function writeAuthorityAndProjection(db: ExperimentDatabase, record: AuthorityRecord): void {
+function currentOccurrences(
+  db: ExperimentDatabase,
+  workspaceId: string,
+  setKey: string
+): Array<{ occurrenceKey: string }> {
+  return db
+    .prepare(
+      `SELECT DISTINCT occurrence_key AS occurrenceKey
+       FROM authority_records
+       WHERE workspace_id = ? AND set_key = ? AND designated_current = 1`
+    )
+    .all(workspaceId, setKey) as Array<{ occurrenceKey: string }>
+}
+
+export function assertUnambiguousCurrentOccurrences(
+  db: ExperimentDatabase,
+  workspaceId: string,
+  setKey: string
+): void {
+  const occurrences = currentOccurrences(db, workspaceId, setKey)
+  if (occurrences.length > 1) {
+    throw new DataLayerError(
+      'Q05_UNRESOLVED',
+      'multiple designated occurrences would force an unapproved current-membership policy'
+    )
+  }
+}
+
+function rowsEqual(left: MembershipRow[], right: MembershipRow[]): boolean {
+  return JSON.stringify(left) === JSON.stringify(right)
+}
+
+function assertProjectionConsistent(db: ExperimentDatabase, workspaceId: string, setKey: string): void {
+  const derived = queryDerivedMembership(db, workspaceId, setKey)
+  const projected = db
+    .prepare(
+      `SELECT member_key AS memberKey, slot_key AS slotKey, source_record_id AS sourceRecordId
+       FROM membership_projection
+       WHERE workspace_id = ? AND set_key = ?
+       ORDER BY member_key, slot_key`
+    )
+    .all(workspaceId, setKey) as MembershipRow[]
+  if (!rowsEqual(derived, projected)) {
+    throw new DataLayerError(
+      'PROJECTION_INCONSISTENT',
+      'existing authority records cannot be used to forge an inconsistent projection'
+    )
+  }
+}
+
+export function writeAuthorityAndProjection(
+  db: ExperimentDatabase,
+  record: AuthorityRecord,
+  options: { injectProjectionFailure?: boolean } = {}
+): void {
+  assertWritesAllowed(db)
   const apply = db.transaction(() => {
+    if (record.designatedCurrent) {
+      const existing = currentOccurrences(db, record.workspaceId, record.setKey)
+      if (existing.some((row) => row.occurrenceKey !== record.occurrenceKey)) {
+        throw new DataLayerError(
+          'Q05_UNRESOLVED',
+          'multiple designated occurrences would force an unapproved current-membership policy'
+        )
+      }
+    }
     db.prepare(
       `INSERT INTO authority_records
         (id, workspace_id, set_key, occurrence_key, member_key, slot_key, designated_current)
@@ -32,6 +97,9 @@ export function writeAuthorityAndProjection(db: ExperimentDatabase, record: Auth
       record.slotKey,
       record.designatedCurrent ? 1 : 0
     )
+    if (options.injectProjectionFailure) {
+      throw new DataLayerError('PROJECTION_UPDATE_FAILED', 'injected projection update failure')
+    }
     rebuildProjection(db, record.workspaceId, record.setKey)
   })
   apply()
@@ -42,6 +110,7 @@ export function queryDerivedMembership(
   workspaceId: string,
   setKey: string
 ): MembershipRow[] {
+  assertUnambiguousCurrentOccurrences(db, workspaceId, setKey)
   return db
     .prepare(
       `SELECT member_key AS memberKey, slot_key AS slotKey, id AS sourceRecordId
@@ -57,6 +126,8 @@ export function readProjection(
   workspaceId: string,
   setKey: string
 ): MembershipRow[] {
+  assertUnambiguousCurrentOccurrences(db, workspaceId, setKey)
+  assertProjectionConsistent(db, workspaceId, setKey)
   return db
     .prepare(
       `SELECT member_key AS memberKey, slot_key AS slotKey, source_record_id AS sourceRecordId
@@ -68,6 +139,8 @@ export function readProjection(
 }
 
 export function rebuildProjection(db: ExperimentDatabase, workspaceId: string, setKey: string): void {
+  assertWritesAllowed(db)
+  assertUnambiguousCurrentOccurrences(db, workspaceId, setKey)
   db.prepare('DELETE FROM membership_projection WHERE workspace_id = ? AND set_key = ?').run(
     workspaceId,
     setKey
@@ -97,17 +170,5 @@ export function refuseMergedOccurrences(
   workspaceId: string,
   setKey: string
 ): void {
-  const occurrences = db
-    .prepare(
-      `SELECT DISTINCT occurrence_key AS occurrenceKey
-       FROM authority_records
-       WHERE workspace_id = ? AND set_key = ? AND designated_current = 1`
-    )
-    .all(workspaceId, setKey) as Array<{ occurrenceKey: string }>
-  if (occurrences.length > 1) {
-    throw new DataLayerError(
-      'Q05_UNRESOLVED',
-      'multiple designated occurrences would force an unapproved current-membership policy'
-    )
-  }
+  assertUnambiguousCurrentOccurrences(db, workspaceId, setKey)
 }
