@@ -1,0 +1,29 @@
+{
+  "result": {
+    "nativeModuleLoaded": true,
+    "encryptedQueryOk": true,
+    "missingKeyRejected": true,
+    "wrongKeyRejected": true,
+    "keystoreRoundTrip": true,
+    "keystoreUnavailableFailClosed": true,
+    "migrationOk": true,
+    "backupRestoreOk": true,
+    "workspaceIsolationOk": true,
+    "rendererHasNoDatabaseApi": true,
+    "privileges": {
+      "hasRequire": false,
+      "hasProcess": false,
+      "hasIpcRenderer": false,
+      "probeKeys": [
+        "invoke"
+      ],
+      "hasSqlite": false
+    },
+    "mode": "packaged",
+    "packaged": true
+  },
+  "assertion": {
+    "passed": true,
+    "failures": []
+  }
+}
