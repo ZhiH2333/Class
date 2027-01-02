@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import Database from 'better-sqlite3-multiple-ciphers'
 import { DataLayerError } from './errors'
+import { registerDatabase } from './write-guard'
 
 export type ExperimentDatabase = Database.Database
 
@@ -54,6 +55,7 @@ export function openEncryptedDatabase(options: OpenOptions): ExperimentDatabase 
     db.pragma('journal_mode = WAL')
     db.pragma('synchronous = FULL')
   }
+  registerDatabase(db, options.path)
   return db
 }
 

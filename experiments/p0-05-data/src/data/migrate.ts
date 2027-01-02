@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs'
 import type { ExperimentDatabase } from './driver'
 import { DataLayerError } from './errors'
 import { CURRENT_SCHEMA_VERSION, MIGRATIONS } from './schema'
@@ -48,6 +49,12 @@ export function migrateDatabase(db: ExperimentDatabase, options: MigrateOptions 
   if (current > supportedVersion) {
     throw new DataLayerError('INCOMPATIBLE_SCHEMA', 'database schema is newer than this client')
   }
+  if (targetVersion > supportedVersion) {
+    throw new DataLayerError(
+      'INCOMPATIBLE_SCHEMA',
+      'refused to run migrations beyond this client supported version'
+    )
+  }
 
   for (let version = current + 1; version <= targetVersion; version += 1) {
     const sql = MIGRATIONS[version]
@@ -61,6 +68,18 @@ export function migrateDatabase(db: ExperimentDatabase, options: MigrateOptions 
       }
       if (options.crashAfterPartial && version === targetVersion) {
         db.exec('CREATE TABLE crash_partial (id INTEGER PRIMARY KEY)')
+        const marker = process.env.P0_05_CRASH_MARKER
+        if (marker) {
+          writeFileSync(
+            marker,
+            JSON.stringify({
+              event: 'partial-migration',
+              table: 'crash_partial',
+              pid: process.pid,
+              targetVersion
+            })
+          )
+        }
         process.kill(process.pid, 'SIGKILL')
       }
     })

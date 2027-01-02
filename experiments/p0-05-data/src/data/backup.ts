@@ -47,8 +47,44 @@ export function backupWorkspace(options: {
   if (fileContainsPlainMarker(dbPath, SYNTHETIC_MARKER)) {
     throw new DataLayerError('BACKUP_PLAINTEXT', 'backup file contained a synthetic plaintext marker')
   }
-  const opened = openEncryptedDatabase({ path: dbPath, key: options.databaseKey, createIfMissing: false })
-  opened.close()
+  verifyBackup({
+    backupDir: options.destinationDir,
+    databaseKey: options.databaseKey,
+    expectedVersion: manifest.schemaVersion
+  })
+  return manifest
+}
+
+export function verifyBackup(options: {
+  backupDir: string
+  databaseKey: Buffer
+  expectedVersion: number
+}): BackupManifest {
+  const manifestPath = join(options.backupDir, 'manifest.json')
+  const dbPath = join(options.backupDir, 'workspace.db')
+  if (!existsSync(manifestPath) || !existsSync(dbPath)) {
+    throw new DataLayerError('BACKUP_VERIFY_FAILED', 'backup files are missing')
+  }
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as BackupManifest
+  if (manifest.schemaVersion !== options.expectedVersion) {
+    throw new DataLayerError('BACKUP_VERIFY_FAILED', 'backup schema version does not match the source')
+  }
+  if (fileContainsPlainMarker(dbPath, SYNTHETIC_MARKER)) {
+    throw new DataLayerError('BACKUP_PLAINTEXT', 'backup file contained a synthetic plaintext marker')
+  }
+  const opened = openEncryptedDatabase({
+    path: dbPath,
+    key: options.databaseKey,
+    createIfMissing: false
+  })
+  try {
+    const version = readSchemaVersion(opened)
+    if (version !== options.expectedVersion) {
+      throw new DataLayerError('BACKUP_VERIFY_FAILED', 'backup database version does not match the source')
+    }
+  } finally {
+    opened.close()
+  }
   return manifest
 }
 

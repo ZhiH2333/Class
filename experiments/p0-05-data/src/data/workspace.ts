@@ -1,15 +1,17 @@
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { openEncryptedDatabase, type ExperimentDatabase } from './driver'
 import { DataLayerError } from './errors'
-import { initializeIfEmpty, migrateDatabase, assertWritable, readSchemaVersion } from './migrate'
+import { initializeIfEmpty, assertWritable, readSchemaVersion } from './migrate'
 import { CURRENT_SCHEMA_VERSION } from './schema'
+import { upgradeWorkspace } from './upgrade'
 import { assertWritesAllowed } from './write-guard'
 
 export interface WorkspaceHandle {
   workspaceId: string
   dbPath: string
   db: ExperimentDatabase
+  key: Buffer
 }
 
 export function workspaceDbPath(root: string, workspaceId: string): string {
@@ -21,6 +23,9 @@ export function openWorkspace(options: {
   workspaceId: string
   key: Buffer
   supportedVersion?: number
+  injectBackupFailure?: boolean
+  injectBackupVerifyFailure?: boolean
+  injectFailureAt?: number
 }): WorkspaceHandle {
   mkdirSync(join(options.root, options.workspaceId), { recursive: true })
   const dbPath = workspaceDbPath(options.root, options.workspaceId)
@@ -31,9 +36,15 @@ export function openWorkspace(options: {
   })
   try {
     initializeIfEmpty(db)
-    migrateDatabase(db, {
-      targetVersion: CURRENT_SCHEMA_VERSION,
-      supportedVersion: options.supportedVersion ?? CURRENT_SCHEMA_VERSION
+    upgradeWorkspace({
+      db,
+      dbPath,
+      workspaceId: options.workspaceId,
+      databaseKey: options.key,
+      supportedVersion: options.supportedVersion ?? CURRENT_SCHEMA_VERSION,
+      injectBackupFailure: options.injectBackupFailure,
+      injectBackupVerifyFailure: options.injectBackupVerifyFailure,
+      injectFailureAt: options.injectFailureAt
     })
     assertWritable(db, options.supportedVersion ?? CURRENT_SCHEMA_VERSION)
   } catch (error) {
@@ -43,7 +54,7 @@ export function openWorkspace(options: {
   db.prepare(
     'INSERT INTO workspaces (id, label) VALUES (?, ?) ON CONFLICT(id) DO NOTHING'
   ).run(options.workspaceId, options.workspaceId)
-  return { workspaceId: options.workspaceId, dbPath, db }
+  return { workspaceId: options.workspaceId, dbPath, db, key: options.key }
 }
 
 export function insertProbeItem(
@@ -70,4 +81,8 @@ export function listProbeLabels(handle: WorkspaceHandle): string[] {
 
 export function readWorkspaceVersion(handle: WorkspaceHandle): number {
   return readSchemaVersion(handle.db)
+}
+
+export function workspaceDatabaseExists(root: string, workspaceId: string): boolean {
+  return existsSync(workspaceDbPath(root, workspaceId))
 }
