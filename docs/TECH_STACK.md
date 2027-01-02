@@ -39,3 +39,16 @@ Phase 0 不需要一次性安装所有候选，也不允许将临时实验代码
 | Zod | 4.6.7 | MIT | IPC 运行时校验 PASS | 打包自检 PASS | 候选 schema 库 |
 | Vitest | 5.1.2 | MIT | 9 测试 PASS | CI 9 测试 PASS | 候选测试库 |
 | pnpm | 10.33.0 | — | 本实验优先使用 | CI 使用 | 不是 Q-18 最终决定 |
+
+## P0-05 候选实验记录（已验证，未锁定）
+
+查阅日期：2027-01-02。实验目录：`experiments/p0-05-data/`。详见 [P0-05-VALIDATION.md](reports/P0-05-VALIDATION.md)。这些版本仍是候选，**尚未锁定**。
+
+| 候选 | 实验版本 | 许可证 | macOS | Windows | 说明 |
+|---|---|---|---|---|---|
+| better-sqlite3-multiple-ciphers | 13.2.0 | MIT | Node / Electron / `.app` PASS | Actions Node / 打包 exe PASS | 主路径候选；使用 N-API prebuild |
+| Kysely | 0.29.10 | MIT | 加密连接查询与事务 PASS | CI Node 测试 PASS | 候选 SQL builder |
+| Electron safeStorage | 随 Electron 45.8.3 | MIT | Keychain 封装与重启读钥 PASS | DPAPI 封装与重启读钥 PASS | 候选封装，不是已批准方案 |
+| node:sqlite | Node 内置 | Node.js | 明文对照 PASS | CI 明文对照 PASS | 无加密，不能满足加密方向 |
+| SQLite `VACUUM INTO` | SQLite 备份路径 | — | WAL 未 checkpoint 备份恢复 PASS | CI Node 测试 PASS | `.backup()` 在该加密库上失败 |
+| pnpm | 10.33.0 | — | 本实验优先使用 | CI 使用 | 不是 Q-18 最终决定 |

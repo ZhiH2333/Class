@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix（RTM）
 
-状态：全部 PLANNED；没有实现/测试/验收证据。P0-02 已按完整设计基线核对 REQ 验收描述并获用户批准。P0-03 补充了领域建模，P0-03-R1 写入已批准业务语义并修正案例。P0-03 最终收尾澄清了发生实例边界与分组成员权威。P0-03 已于 2026-12-31 获人工验收，需求确认与建模完成都不等于功能完成。P0-04 隔离工程实验已于 2027-01-01 获人工验收，审查对象 `c9c002d36808903323d3dc7daf949fa67fde69c0`；该验收不改变任何 REQ 的 PLANNED 状态。REQ-001–018 保持 PLANNED。当前领域语义以 [DOMAIN_MODEL](DOMAIN_MODEL.md) 为准。详见 [PRD](PRD.md)。每次任务只更新实际影响条目，记录 commit、路径、测试 ID 和结果链接，不写猜测。
+状态：全部 PLANNED；没有实现/测试/验收证据。P0-02 已按完整设计基线核对 REQ 验收描述并获用户批准。P0-03 补充了领域建模，P0-03-R1 写入已批准业务语义并修正案例。P0-03 最终收尾澄清了发生实例边界与分组成员权威。P0-03 已于 2026-12-31 获人工验收，需求确认与建模完成都不等于功能完成。P0-04 隔离工程实验已于 2027-01-01 获人工验收，审查对象 `c9c002d36808903323d3dc7daf949fa67fde69c0`；该验收不改变任何 REQ 的 PLANNED 状态。P0-05 隔离数据层实验已提交审查，证据见 [P0-05-VALIDATION.md](reports/P0-05-VALIDATION.md)；该实验不改变任何 REQ 的 PLANNED 状态。REQ-001–018 保持 PLANNED。当前领域语义以 [DOMAIN_MODEL](DOMAIN_MODEL.md) 为准。详见 [PRD](PRD.md)。每次任务只更新实际影响条目，记录 commit、路径、测试 ID 和结果链接，不写猜测。
 
 | ID | 需求 | 验收证据计划 | 相关文档 / ADR | 状态 | 实现/证据 |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 | REQ-012 | 草稿/正式版本 | 分离、正式化校验、保留旧正式版本与执行历史 | DOMAIN_MODEL；13/22 | PLANNED | P0-03-R1：正式安排只读，修改须新草稿。无实现证据 |
 | REQ-013 | 总览/引导/混合导航 | 首次启动至完成首次安排、空/错状态、Dashboard 行动导向 | DESIGN_SYSTEM；04/05/23 | PLANNED | P0-03 首次旅程见 planning/P0-03-INTERACTION-JOURNEYS.md。无实现证据 |
 | REQ-014 | 统一输入/搜索/命令 | Ctrl/Cmd + K、键盘导航、上下文、全局调用、无 AI 可用 | DESIGN_SYSTEM；25 | PLANNED | P0-03 记录命令入口职责，未做界面。无实现证据 |
-| REQ-015 | 本地安全、迁移和恢复 | 加密/密钥、工作空间备份恢复、跨版本迁移 | DATA_SECURITY；15/29/30 | PLANNED | — |
+| REQ-015 | 本地安全、迁移和恢复 | 加密/密钥、工作空间备份恢复、跨版本迁移 | DATA_SECURITY；15/29/30 | PLANNED | P0-05 隔离实验证据见 P0-05-VALIDATION；非正式实现，状态仍为 PLANNED |
 | REQ-016 | 可选 AI/MCP、BYOK | 禁用时核心可用、授权、最小化、默认不外传完整学生资料 | DATA_SECURITY；09/15 | PLANNED | — |
 | REQ-017 | 更新和隐私诊断 | 双平台更新、失败、诊断预览脱敏 | RELEASE_POLICY、DATA_SECURITY；27–30 | PLANNED | — |
 | REQ-018 | 首版四大核心场景 | 四场景最简可用，并共享领域/规则/求解/编辑能力 | PRD、DOMAIN_MODEL、RULE_ENGINE；16–20/22 | PLANNED | P0-03 已验收建模及 REQ-018-C01–C11 候选依据。无实现证据 |
