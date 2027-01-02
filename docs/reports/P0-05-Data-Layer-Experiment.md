@@ -1,7 +1,7 @@
 # P0-05 SQLite / 加密 / 迁移隔离实验报告
 
 - 日期/报告者：2027-01-02 / Implementation Agent（Grok Build）
-- 基线与当前 commit / 工作树：审查基线 `85f2026bbdff9025efef4bc7c014785b9c62369d`。实施分支 `review/p0-05`。Windows 证据对应 `b4aa36b8f5b471d96dccc55738773885f5296a42` 的 run `53298494699`。本报告写入前 HEAD 为 `b4aa36b`。本报告随后提交；最终审查 commit 以推送后的分支 HEAD 为准。`main` 保持 `a296db2de161bb258383d66c932275f6f3964c26`。
+- 基线与当前 commit / 工作树：审查基线 `85f2026bbdff9025efef4bc7c014785b9c62369d`。实施分支 `review/p0-05`。Windows 证据对应 `b4aa36b8f5b471d96dccc55738773885f5296a42` 的 run `53298494699`。本报告提交为 `87c2107`。最终审查 commit 以推送后的分支 HEAD 为准。`main` 保持 `a296db2de161bb258383d66c932275f6f3964c26`。
 - 提交说明（如有新增 Commit）：
   - `e90be16` `:memo: record p0-05 brief approval`
   - `9f29f03` `:see_no_evil: ignore p0-05 runtime databases and keys`
@@ -11,6 +11,8 @@
   - `47978fd` `:construction_worker: add p0-05 windows data experiment workflow`
   - `f9dc723` `:camera_flash: record p0-05 macos self-test evidence`
   - `b4aa36b` `:wrench: use cipher prebuilds instead of node-gyp rebuild`
+  - `9569f69` `:camera_flash: record p0-05 windows packaged evidence`
+  - `87c2107` `:memo: record p0-05 experiment review evidence`
 - 环境、运行平台、工具版本：macOS 27.3 arm64；Node.js v24.11.0；pnpm 10.33.0；Electron 45.8.3。Windows 见 Actions run `53298494699`。
 - 用户授权范围：按已批准 Task Brief 实施隔离数据层工程实验。不实现正式业务功能，不锁定生产技术选型，不合并 `main`，不启动 P0-06。
 - 总体状态：**READY_FOR_REVIEW**。P0-05 实验已执行，待独立审查与人工验收。Class Phase 0 **未完成**。
