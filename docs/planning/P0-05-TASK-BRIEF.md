@@ -5,7 +5,7 @@
 - 授权者与日期: 本 Brief 由 Implementation Agent 按 Product Owner 2027-01-01 指示起草，**待 Planning Agent 审查与 Product Owner 批准后才能实施**。起草不等于授权开工。
 - 关联需求/ADR: Q-02、Q-05、Q-06、Q-12、Q-13、Q-18；ADR-002、ADR-006、ADR-009、ADR-011–015、ADR-026、ADR-029、ADR-030。REQ-001–018 保持 PLANNED。P0-05 不验收任何产品功能需求。
 
-状态：起草时为 **READY_FOR_REVIEW**。本文不是实施报告，也不是已批准架构决策。未经 Product Owner 批准，不得安装候选数据依赖，不得创建实验代码，不得开始 P0-05 实验。
+状态：起草时为 **READY_FOR_REVIEW**。Product Owner 已于 2027-01-02 批准按本文实施隔离实验，审查基线 `85f2026bbdff9025efef4bc7c014785b9c62369d`。批准记录见 [P0-05-BRIEF-APPROVAL.md](../reports/P0-05-BRIEF-APPROVAL.md)。本文仍不是实施报告，也不是已批准架构决策。补充验收要求以该批准记录为准。
 
 ## 目标
 
