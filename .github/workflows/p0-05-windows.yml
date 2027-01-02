@@ -1,0 +1,76 @@
+name: p0-05-windows-experiment
+
+on:
+  push:
+    branches:
+      - review/p0-05
+  workflow_dispatch:
+
+jobs:
+  windows-data-and-packaged-run:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: experiments/p0-05-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: experiments/p0-05-data/pnpm-lock.yaml
+      - name: Install candidate dependencies
+        run: pnpm install
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Node data-layer tests
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
+      - name: Package Windows dir target
+        run: pnpm exec electron-builder --dir --win
+      - name: Run packaged Windows self-test and restart
+        shell: pwsh
+        run: |
+          $exe = "release/win-unpacked/ClassP05Experiment.exe"
+          if (-not (Test-Path $exe)) { throw "Packaged exe not found: $exe" }
+          $evidence = Join-Path (Get-Location) "evidence-ci"
+          $runtime = Join-Path (Get-Location) "runtime-ci"
+          New-Item -ItemType Directory -Force -Path $evidence | Out-Null
+          if (Test-Path $runtime) { Remove-Item -Recurse -Force $runtime }
+          New-Item -ItemType Directory -Force -Path $runtime | Out-Null
+
+          $self = Start-Process -FilePath $exe -ArgumentList @(
+            "--p0-05-self-test",
+            "--p0-05-evidence-dir=$evidence",
+            "--p0-05-runtime-dir=$(Join-Path $runtime 'self-test')"
+          ) -Wait -PassThru
+          if ($self.ExitCode -ne 0) { throw "Packaged self-test exited $($self.ExitCode)" }
+          $selfJson = Get-Content (Join-Path $evidence "self-test-packaged.json") -Raw | ConvertFrom-Json
+          if ($selfJson.assertion.passed -ne $true) { throw "Packaged self-test assertions failed" }
+
+          $prepare = Start-Process -FilePath $exe -ArgumentList @(
+            "--p0-05-restart-prepare",
+            "--p0-05-runtime-dir=$(Join-Path $runtime 'restart')"
+          ) -Wait -PassThru
+          if ($prepare.ExitCode -ne 0) { throw "Restart prepare exited $($prepare.ExitCode)" }
+
+          $resume = Start-Process -FilePath $exe -ArgumentList @(
+            "--p0-05-restart-resume",
+            "--p0-05-evidence-dir=$evidence",
+            "--p0-05-runtime-dir=$(Join-Path $runtime 'restart')"
+          ) -Wait -PassThru
+          if ($resume.ExitCode -ne 0) { throw "Restart resume exited $($resume.ExitCode)" }
+          $restartJson = Get-Content (Join-Path $evidence "self-test-restart-packaged.json") -Raw | ConvertFrom-Json
+          if ($restartJson.assertion.passed -ne $true) { throw "Restart assertions failed" }
+
+          $selfJson | ConvertTo-Json -Depth 8
+          $restartJson | ConvertTo-Json -Depth 8
+      - name: Upload Windows evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: p0-05-windows-evidence
+          path: experiments/p0-05-data/evidence-ci/
