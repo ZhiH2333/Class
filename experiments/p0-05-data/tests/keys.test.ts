@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { openEncryptedDatabase } from '../src/data/driver'
 import { DataLayerError } from '../src/data/errors'
 import { generateDatabaseKey, generateRecoverySecret, MemoryKeyProtector, UnavailableKeyProtector, unwrapDatabaseKey, wrapDatabaseKey } from '../src/data/keys'
 import { experimentLog, redact } from '../src/data/log'
@@ -27,7 +28,7 @@ describe('key protection', () => {
     second.db.close()
   })
 
-  it('fails closed when the keystore is unavailable and does not create a database', async () => {
+  it('fails closed when a simulated keystore is unavailable and does not create a database', async () => {
     const root = createTempRoot()
     await expect(
       openProtectedWorkspace({
@@ -37,6 +38,40 @@ describe('key protection', () => {
       })
     ).rejects.toMatchObject({ code: 'KEYSTORE_UNAVAILABLE' })
     expect(() => readFileSync(join(root, 'ws-alpha', 'workspace.db'))).toThrow()
+  })
+
+  it('creates a new workspace when no database exists and the sealed key is missing', async () => {
+    const root = createTempRoot()
+    const protector = new MemoryKeyProtector()
+    const created = await openProtectedWorkspace({ root, workspaceId: 'ws-alpha', protector })
+    expect(existsSync(join(root, 'ws-alpha', 'workspace.db'))).toBe(true)
+    expect(existsSync(join(root, 'ws-alpha', 'sealed-key.json'))).toBe(true)
+    created.db.close()
+  })
+
+  it('fails closed when an existing database is missing its sealed key and leaves files unchanged', async () => {
+    const root = createTempRoot()
+    const protector = new MemoryKeyProtector()
+    const first = await openProtectedWorkspace({ root, workspaceId: 'ws-alpha', protector })
+    insertProbeItem(first, { id: 'item-1', workspaceId: 'ws-alpha', label: 'keep-original' })
+    first.db.close()
+
+    const dbPath = join(root, 'ws-alpha', 'workspace.db')
+    const sealedPath = join(root, 'ws-alpha', 'sealed-key.json')
+    const beforeDb = readFileSync(dbPath)
+    const originalKey = await loadSealedDatabaseKey(sealedPath, protector)
+    unlinkSync(sealedPath)
+
+    await expect(
+      openProtectedWorkspace({ root, workspaceId: 'ws-alpha', protector })
+    ).rejects.toMatchObject({ code: 'SEALED_KEY_MISSING' })
+
+    expect(existsSync(sealedPath)).toBe(false)
+    expect(readFileSync(dbPath).equals(beforeDb)).toBe(true)
+    const reopened = openEncryptedDatabase({ path: dbPath, key: originalKey, createIfMissing: false })
+    const row = reopened.prepare('SELECT label FROM probe_items WHERE id = ?').get('item-1') as { label: string }
+    expect(row.label).toBe('keep-original')
+    reopened.close()
   })
 
   it('wraps a database key for portable recovery and rejects a wrong secret', () => {

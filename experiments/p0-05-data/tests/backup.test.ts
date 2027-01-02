@@ -1,8 +1,9 @@
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { backupWorkspace, restoreWorkspace } from '../src/data/backup'
 import { fileContainsPlainMarker, openEncryptedDatabase } from '../src/data/driver'
+import { DataLayerError } from '../src/data/errors'
 import { generateRecoverySecret } from '../src/data/keys'
 import { insertProbeItem, listProbeLabels, openWorkspace } from '../src/data/workspace'
 import { SYNTHETIC_MARKER } from '../src/data/schema'
@@ -107,15 +108,46 @@ describe('workspace backup and restore', () => {
     original.db.close()
   })
 
+  it('refuses to overwrite an existing restore destination', () => {
+    const root = createTempRoot()
+    const key = createTestKey()
+    const handle = openWorkspace({ root, workspaceId: 'ws-alpha', key })
+    insertProbeItem(handle, { id: 'item-1', workspaceId: 'ws-alpha', label: 'backup-row' })
+    const backupDir = join(root, 'backup')
+    backupWorkspace({
+      db: handle.db,
+      destinationDir: backupDir,
+      workspaceId: 'ws-alpha',
+      databaseKey: key,
+      recoverySecret: generateRecoverySecret(),
+      walHadUncheckpointedCommit: false
+    })
+    handle.db.close()
+
+    const destination = join(root, 'existing', 'workspace.db')
+    mkdirSync(join(root, 'existing'), { recursive: true })
+    writeFileSync(destination, Buffer.from('pre-existing-destination'))
+    expect(() =>
+      restoreWorkspace({
+        backupDir,
+        destinationDbPath: destination,
+        databaseKey: key
+      })
+    ).toThrow(DataLayerError)
+    expect(readFileSync(destination).toString()).toBe('pre-existing-destination')
+  })
+
   it('treats same-device directory copy as distinct from portable recovery', () => {
     const root = createTempRoot()
+    const copyRoot = createTempRoot()
     const key = createTestKey()
     const handle = openWorkspace({ root, workspaceId: 'ws-alpha', key })
     insertProbeItem(handle, { id: 'item-1', workspaceId: 'ws-alpha', label: 'copy-row' })
     handle.db.close()
 
+    cpSync(join(root, 'ws-alpha'), join(copyRoot, 'ws-alpha'), { recursive: true })
     const copied = openEncryptedDatabase({
-      path: join(root, 'ws-alpha', 'workspace.db'),
+      path: join(copyRoot, 'ws-alpha', 'workspace.db'),
       key,
       createIfMissing: false
     })
@@ -125,10 +157,14 @@ describe('workspace backup and restore', () => {
 
     expect(() =>
       openEncryptedDatabase({
-        path: join(root, 'ws-alpha', 'workspace.db'),
+        path: join(copyRoot, 'ws-alpha', 'workspace.db'),
         key: createTestKey(),
         createIfMissing: false
       })
     ).toThrow()
+
+    const original = openWorkspace({ root, workspaceId: 'ws-alpha', key })
+    expect(listProbeLabels(original)).toEqual(['copy-row'])
+    original.db.close()
   })
 })
