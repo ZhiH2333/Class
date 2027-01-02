@@ -1,7 +1,7 @@
 # P0-05 SQLite / 加密 / 迁移隔离实验报告
 
 - 日期/报告者：2027-01-02 / Implementation Agent（Grok Build）
-- 基线与当前 commit / 工作树：审查基线 `85f2026bbdff9025efef4bc7c014785b9c62369d`。实施分支 `review/p0-05`。Windows 证据对应 `b4aa36b8f5b471d96dccc55738773885f5296a42` 的 run `53298494699`。本报告提交为 `87c2107`。最终审查 commit 以推送后的分支 HEAD 为准；该 HEAD 的 Windows 回归 run 为 `53298753490`。`main` 保持 `a296db2de161bb258383d66c932275f6f3964c26`。
+- 基线与当前 commit / 工作树：审查基线 `85f2026bbdff9025efef4bc7c014785b9c62369d`。实施分支 `review/p0-05`。Windows 入库证据对应 `b4aa36b8f5b471d96dccc55738773885f5296a42` 的 run `53298494699`。本报告提交为 `87c2107`。最终审查 commit 以推送后的分支 HEAD 为准。其后回归 run `53298753490`、`53298923329` 亦通过。`main` 保持 `a296db2de161bb258383d66c932275f6f3964c26`。
 - 提交说明（如有新增 Commit）：
   - `e90be16` `:memo: record p0-05 brief approval`
   - `9f29f03` `:see_no_evil: ignore p0-05 runtime databases and keys`
